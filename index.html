@@ -3,303 +3,196 @@
 <head>
 <meta charset="utf-8">
 <title>湖邊正念練習</title>
-<meta name="claude:search" content="繁體中文的正念練習網站。跟著湖面上升降的太陽呼吸，或選身體掃描、五感著陸、正念行走等引導練習，再記下當天的感受。畫面是清晨湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
+<meta name="claude:search" content="繁體中文的正念練習網站。依照現在的狀態找練習，跟著湖面上升降的太陽或月亮呼吸，或做十二種引導練習，再用月曆記錄。另有十四天計畫、課堂帶領指引與求助專線。畫面是湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
+<meta name="description" content="免費的繁體中文正念練習：呼吸、身體掃描、睡前放鬆、考前安定，不用註冊，紀錄只留在你的裝置。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a262e);--ink:light-dark(#12323a,#e9f3f2);--soft:light-dark(#47636a,#a9c3c6);--lake:light-dark(#0f4350,#06191f);--peach:light-dark(#ffdcc5,#143a44);--line:light-dark(#c3d3d5,#2b525c);--red:#c93a1e;--mark:light-dark(#c93a1e,#ff8d6b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"LXGW WenKai TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,3.6vw,48px)}h2{font-size:clamp(28px,3vw,40px);margin-bottom:12px}h3{font-size:23px}
-p{margin:0 0 12px;max-width:38em}a{color:inherit;text-underline-offset:4px}
-.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-.lake{background:var(--lake);color:#f3f8f7}.peach{background:var(--peach)}
-nav{display:flex;align-items:center;gap:22px;padding:6px max(5vw,16px);overflow-x:auto;white-space:nowrap}
-nav a{flex:none;text-decoration:none;font-size:16px;line-height:44px}nav a:hover{text-decoration:underline}
-nav a:first-child{font:700 21px/44px "LXGW WenKai TC","Microsoft JhengHei",sans-serif;margin-right:auto}
-button,select,textarea{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:6px 20px;border:1.5px solid currentColor;border-radius:24px;background:none;cursor:pointer}
-button:hover{text-decoration:underline;text-underline-offset:4px}button:disabled{opacity:.45;cursor:default}
-button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;padding-inline:28px}
-:focus-visible{outline:3px solid var(--mark);outline-offset:3px}.lake :focus-visible{outline-color:#ffb79c}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.small{font-size:15px;color:var(--soft)}.lake .small,#stage .small{color:#bcd5d8}
-/* 呼吸 */
-#breathe{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);min-height:min(720px,86vh)}
-#scene{width:100%;height:100%;display:block;min-height:280px}
-.panel{padding:clamp(24px,3vw,48px) max(5vw,16px) clamp(24px,3vw,48px) clamp(20px,3.5vw,56px);display:flex;flex-direction:column;justify-content:center;gap:18px}
-.panel p{margin:0}
-#phase{font:700 clamp(38px,4.4vw,58px)/1.2 "LXGW WenKai TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
-.bar{height:6px;border-radius:3px;background:#ffffff33;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#ff9f7d}
-fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{padding:0 0 6px;font-size:15px}
-.pick{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.pick span{display:block;line-height:41px;padding:0 16px;border:1.5px solid #7fa5ac;border-radius:22px;font-size:16px}
-.pick input:checked+span{background:#ffdcc5;border-color:#ffdcc5;color:#12323a;font-weight:700}
-.pick input:focus-visible+span{outline:3px solid #ffb79c;outline-offset:3px}
-label.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.chk input{width:20px;height:20px;accent-color:var(--red)}
-/* 引導 */
-#player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);margin-top:28px}
-#list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 12px;font-size:18px}
-#list button[aria-pressed=true]{background:var(--lake);color:#fff;font-weight:700}
-#stage{background:var(--lake);color:#f3f8f7;padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:16px;border-radius:6px}
-#say{font-size:clamp(20px,2vw,25px);line-height:1.7;min-height:6.9em;margin:0}
-/* 七天 */
-#days{list-style:none;margin:28px 0 0;padding:0;border-top:1.5px solid var(--ink)}
-#days li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid light-dark(#dfae91,#2b525c)}
-#days p{margin:0}
-/* 紀錄 */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:190px;margin:16px 0 28px}
-#week div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px;line-height:1.6}
-#week i{display:block;background:var(--mark);border-radius:3px 3px 0 0;min-height:2px}
-#log .pick span{border-color:var(--line)}#log .pick input:checked+span{background:var(--lake);border-color:var(--lake);color:#fff}
-textarea{width:100%;min-height:110px;padding:12px;border:1.5px solid var(--soft);border-radius:6px;background:transparent;line-height:1.6;display:block;margin:6px 0 14px}
-#rows{list-style:none;padding:0;margin:0;max-height:420px;overflow:auto}
-#rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#rows button{border:0;padding:0 10px}
-/* 研究 */
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin:32px 0}
-.facts b{display:block;font:700 clamp(38px,4.6vw,62px)/1.15 "LXGW WenKai TC","Microsoft JhengHei",sans-serif;color:var(--mark);margin-bottom:8px}
-details{border-top:1px solid var(--line);padding:4px 0}summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
-.tel{list-style:none;padding:0;margin:0}.tel li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 18px;align-items:baseline;border-top:1px solid #4d7a84;padding:12px 0}
-.tel a{font:700 32px/1.3 "LXGW WenKai TC",sans-serif;text-decoration:none}
-footer{padding:28px max(5vw,16px);font-size:15px;color:var(--soft)}
-@media(max-width:860px){#breathe,#player,.two,.facts{grid-template-columns:minmax(0,1fr)}#breathe{min-height:0}#scene{height:min(40vh,340px)}.panel{padding-inline:max(5vw,16px)}.facts{gap:20px}}
-@media(max-width:520px){#days li{grid-template-columns:minmax(0,1fr) auto}#days li p{grid-column:1/-1;grid-row:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<meta property="og:title" content="湖邊正念練習"><meta property="og:type" content="website">
+<meta property="og:description" content="跟著太陽慢慢呼吸。十二種引導練習，不用註冊。">
+<meta property="og:url" content="https://102938374jdk.github.io/mindfulness-lake/">
+<meta property="og:image" content="https://102938374jdk.github.io/mindfulness-lake/cover.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4350">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="lake"><nav aria-label="主選單"><a href="#breathe">湖邊正念</a><a href="#practice">引導練習</a><a href="#plan">七天入門</a><a href="#log">我的紀錄</a><a href="#evidence">研究怎麼說</a><a href="#help">安全與求助</a></nav></header>
-<main>
+<a id="skip" href="#home">跳到主要內容</a>
+<header class="lake"><div><a class="brand" href="#home">湖邊正念</a>
+<nav aria-label="主選單"><a href="#home">首頁</a><a href="#practice">練習</a><a href="#plan">計畫</a><a href="#log">紀錄</a><a href="#learn">知識</a><a href="#teach">帶領</a><a href="#help">求助</a></nav>
+<button class="txt" id="openset">設定</button></div></header>
+<main id="main" tabindex="-1" style="outline:0">
+
+<div class="view" id="v-home">
 <section id="breathe" class="lake" aria-label="呼吸練習">
-<svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="清晨的湖，太陽隨吸氣升起、隨呼氣落下，一個人坐在木棧道上">
+<svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="湖景，太陽或月亮隨吸氣升起、隨呼氣落下，一個人坐在木棧道上">
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f08e6d"/><stop offset="1" stop-color="#ffdcb8"/></linearGradient>
-<linearGradient id="water" x2="0" y2="1"><stop stop-color="#f3b295"/><stop offset=".4" stop-color="#5d8f98"/><stop offset="1" stop-color="#0f4350"/></linearGradient>
-<linearGradient id="m1" x2="0" y2="1"><stop stop-color="#c97f72"/><stop offset="1" stop-color="#eeb095"/></linearGradient>
-<linearGradient id="m2" x2="0" y2="1"><stop stop-color="#6c6f7c"/><stop offset="1" stop-color="#a98a88"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop style="stop-color:var(--w1)"/><stop offset=".4" style="stop-color:var(--w2)"/><stop offset="1" style="stop-color:var(--w3)"/></linearGradient>
+<linearGradient id="m1" x2="0" y2="1"><stop style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
+<linearGradient id="m2" x2="0" y2="1"><stop style="stop-color:var(--b1)"/><stop offset="1" style="stop-color:var(--b2)"/></linearGradient>
 </defs>
 <path fill="url(#sky)" d="M0 0h1200v440H0z"/>
-<g fill="#ffe6cf" opacity=".6"><path d="M130 130q60-34 120-8 50-30 108 8 40 0 56 16H90q10-16 40-16z"/><path d="M850 86q44-26 92-4 46-20 88 6 30 0 44 12H820q8-14 30-14z"/></g>
-<g id="sun"><circle cx="600" cy="0" r="104" fill="#ffc79b" opacity=".55"/><circle cx="600" cy="0" r="76" fill="#e8492b"/></g>
+<g style="fill:var(--cloud)" opacity=".6"><path d="M130 130q60-34 120-8 50-30 108 8 40 0 56 16H90q10-16 40-16z"/><path d="M850 86q44-26 92-4 46-20 88 6 30 0 44 12H820q8-14 30-14z"/></g>
+<g id="stars" fill="#fff" opacity=".85"><circle cx="503" cy="92" r="1.6"/><circle cx="831" cy="137" r="1.6"/><circle cx="204" cy="32" r="1.6"/><circle cx="842" cy="155" r="2.2"/><circle cx="140" cy="71" r="3.0"/><circle cx="1119" cy="107" r="2.2"/><circle cx="373" cy="226" r="1.6"/><circle cx="556" cy="69" r="1.6"/><circle cx="553" cy="219" r="2.2"/><circle cx="416" cy="57" r="2.2"/><circle cx="613" cy="175" r="3.0"/><circle cx="782" cy="37" r="3.0"/><circle cx="711" cy="186" r="2.2"/><circle cx="1056" cy="78" r="1.6"/><circle cx="526" cy="136" r="2.2"/><circle cx="202" cy="224" r="3.0"/><circle cx="634" cy="16" r="2.2"/><circle cx="658" cy="210" r="3.0"/><circle cx="419" cy="120" r="2.2"/><circle cx="610" cy="125" r="2.2"/><circle cx="350" cy="74" r="2.2"/><circle cx="551" cy="223" r="1.6"/><circle cx="186" cy="26" r="2.2"/><circle cx="594" cy="147" r="3.0"/><circle cx="985" cy="194" r="2.2"/><circle cx="317" cy="187" r="1.6"/><circle cx="156" cy="120" r="1.6"/><circle cx="923" cy="85" r="1.6"/><circle cx="748" cy="126" r="3.0"/><circle cx="676" cy="177" r="3.0"/><circle cx="426" cy="97" r="1.6"/><circle cx="146" cy="196" r="1.6"/><circle cx="588" cy="210" r="3.0"/><circle cx="506" cy="46" r="2.2"/><circle cx="383" cy="89" r="2.2"/><circle cx="72" cy="25" r="2.2"/><circle cx="189" cy="88" r="3.0"/><circle cx="689" cy="19" r="2.2"/><circle cx="611" cy="97" r="1.6"/><circle cx="860" cy="173" r="3.0"/><circle cx="179" cy="90" r="3.0"/><circle cx="412" cy="128" r="2.2"/><circle cx="299" cy="79" r="2.2"/><circle cx="345" cy="99" r="3.0"/><circle cx="39" cy="108" r="1.6"/><circle cx="951" cy="58" r="2.2"/></g>
+<g id="sun"><circle cx="600" cy="0" r="104" style="fill:var(--halo)" opacity=".55"/><circle cx="600" cy="0" r="76" style="fill:var(--orb)"/></g>
 <path fill="url(#m1)" d="M0 330Q90 250 190 290T380 250Q470 200 560 300T760 320Q860 210 960 250T1200 230V440H0z"/>
 <path fill="url(#m2)" d="M0 370Q120 300 230 350T450 380Q540 400 640 388T860 340Q980 270 1070 320T1200 310V440H0z"/>
-<path fill="#1f5560" d="M0 400Q80 366 170 398T360 422Q480 434 600 432T850 420Q960 380 1060 396T1200 380V442H0z"/>
+<path style="fill:var(--c1)" d="M0 400Q80 366 170 398T360 422Q480 434 600 432T850 420Q960 380 1060 396T1200 380V442H0z"/>
 <path fill="url(#water)" d="M0 438h1200v262H0z"/>
-<g id="glint" fill="#ff9a70"><rect x="520" y="452" width="160" height="7" rx="3.5"/><rect x="545" y="474" width="124" height="7" rx="3.5"/><rect x="528" y="498" width="136" height="8" rx="4"/><rect x="560" y="526" width="92" height="8" rx="4"/><rect x="540" y="556" width="110" height="9" rx="4"/><rect x="572" y="590" width="66" height="9" rx="4"/></g>
+<g id="glint" style="fill:var(--glint)"><rect x="520" y="452" width="160" height="7" rx="3.5"/><rect x="545" y="474" width="124" height="7" rx="3.5"/><rect x="528" y="498" width="136" height="8" rx="4"/><rect x="560" y="526" width="92" height="8" rx="4"/><rect x="540" y="556" width="110" height="9" rx="4"/><rect x="572" y="590" width="66" height="9" rx="4"/></g>
 <g fill="#07232b"><path d="M690 584h510v20H690z"/><path d="M716 604h16v96h-16zM880 604h16v96h-16zM1044 604h16v96h-16z"/></g>
-<path fill="#e9a184" d="M690 580h510v5H690z"/>
-<g><path fill="#0b303a" d="M738 582q-6-22 26-28 4-52 38-56 36 2 42 56 32 6 26 28z"/><ellipse cx="803" cy="476" rx="20" ry="23" fill="#0b303a"/><circle cx="808" cy="450" r="9" fill="#0b303a"/><path fill="none" stroke="#ffb48f" stroke-width="4" stroke-linecap="round" d="M784 468q3-14 12-16M765 548q4-40 30-47"/></g>
+<path style="fill:var(--rim)" d="M690 580h510v5H690z"/>
+<g><path fill="#0b303a" d="M738 582q-6-22 26-28 4-52 38-56 36 2 42 56 32 6 26 28z"/><ellipse cx="803" cy="476" rx="20" ry="23" fill="#0b303a"/><circle cx="808" cy="450" r="9" fill="#0b303a"/><path fill="none" style="stroke:var(--rim)" stroke-width="4" stroke-linecap="round" d="M784 468q3-14 12-16M765 548q4-40 30-47"/></g>
 <g fill="none" stroke="#07232b" stroke-width="5" stroke-linecap="round"><path d="M330 700q6-90-8-160M356 700q0-70 16-128M306 700q-4-60-22-100"/></g>
 <g fill="#07232b"><rect x="315" y="520" width="13" height="44" rx="6"/><rect x="367" y="552" width="12" height="38" rx="6"/></g>
 </svg>
 <div class="panel">
-<h1>跟著太陽，慢慢呼吸</h1>
+<h1 id="hello">跟著太陽，慢慢呼吸</h1>
 <p id="bdesc"></p>
-<div><div id="phase"><span id="pname" aria-live="off">準備好了</span><span id="pnum"></span></div>
+<div><div id="phase"><span id="pname">準備好了</span><span id="pnum"></span></div>
 <div class="bar"><i id="bbar"></i></div><p class="small" id="bleft" style="margin-top:8px"></p></div>
-<fieldset id="pats"><legend>呼吸方式</legend></fieldset>
-<fieldset id="mins"><legend>時間</legend></fieldset>
-<div class="row"><button class="go" id="bgo">開始</button><button id="bend" disabled>結束</button><label class="chk"><input type="checkbox" id="snd" checked>鐘聲</label></div>
+<fieldset id="pats" class="setup"><legend>呼吸方式</legend></fieldset>
+<div id="own" class="setup" hidden></div>
+<fieldset id="mins" class="setup"><legend>時間</legend></fieldset>
+<div class="row"><button class="go" id="bgo">開始</button><button id="bend" disabled>結束</button><button id="bfull">全螢幕</button></div>
 <p class="small">頭暈或不舒服就停下來，回到平常的呼吸。</p>
+</div></section>
+<section class="band"><div class="in">
+<h2>你現在怎麼樣？</h2><p>選一個最接近的狀態，看看適合做什麼。</p>
+<fieldset id="need"><legend class="small">現在的狀態</legend></fieldset><div id="recs" hidden></div>
+</div></section>
+<section class="band peach"><div class="in">
+<h2>今天的小練習</h2><p class="big" id="minitext"></p>
+<div class="row"><button class="go" id="minidone">做到了</button><button id="mininext">換一個</button><span id="minimsg" role="status"></span></div>
+</div></section>
 </div>
-</section>
 
-<section class="band" id="practice"><div class="in">
-<h2>選一個引導練習</h2>
-<p>正念是有意識地留意此刻，並且先不評價。分心很正常，發現了再回來，這就是練習。</p>
+<div class="view" id="v-practice" hidden>
+<section class="band"><div class="in">
+<h2>引導練習</h2><p>分心很正常，發現了再回來，這就是練習。</p>
+<fieldset id="cats"><legend class="small">篩選</legend></fieldset>
 <div id="player"><div id="list"></div>
 <div id="stage"><h3 id="gname"></h3><p class="small" id="ginfo"></p><p id="say"></p>
 <div class="bar"><i id="gbar"></i></div>
-<div class="row"><button class="go" id="ggo">開始</button><button id="gprev">上一步</button><button id="gnext">下一步</button><button id="gend" disabled>結束</button><label class="chk" id="voicebox"><input type="checkbox" id="voice">語音朗讀</label></div></div></div>
+<div class="row"><button class="go" id="ggo">開始</button><button id="gprev">上一步</button><button id="gnext">下一步</button><button id="gend" disabled>結束</button></div>
+<div class="row"><button id="gfull">全螢幕大字</button><button class="more" id="gfav">收藏</button><button class="more" id="glink">複製連結</button><label class="chk more" id="voicebox"><input type="checkbox" id="voice">語音朗讀</label><span class="small" id="gmsg" role="status"></span></div>
+<details><summary>先看完整步驟</summary><ol id="steps"></ol></details></div></div>
 </div></section>
-
-<section class="band peach" id="plan"><div class="in">
-<h2>七天入門，每天不到六分鐘</h2>
-<p>漏掉一天沒關係，從下一個還沒做的接著做。</p>
-<ol id="days"></ol>
+<section class="band peach" id="sit"><div class="in">
+<h2>自由靜坐計時</h2><p>沒有引導，只有開始和結束的鐘聲，也可以加上中途提醒。</p>
+<div class="row"><label>總長 <select id="tmin"></select></label><label>中途鐘聲 <select id="tint"><option value="0">不要</option><option value="1">每 1 分鐘</option><option value="2">每 2 分鐘</option><option value="5">每 5 分鐘</option></select></label></div>
+<p class="big" id="tleft" style="margin:16px 0;font-variant-numeric:tabular-nums"></p>
+<div class="row"><button class="go" id="tgo">開始</button><button id="tend" disabled>結束</button></div>
 </div></section>
+</div>
 
-<section class="band" id="log"><div class="in two">
-<div><h2>現在感覺如何？</h2>
-<form id="form"><fieldset id="feels"><legend>選一個最接近的</legend></fieldset>
-<label for="note" style="display:block;margin-top:16px">想記下什麼（可以不寫）</label><textarea id="note" maxlength="500"></textarea>
-<button class="go">記下來</button></form>
-<p class="small" style="margin-top:16px">紀錄只存在這台裝置的瀏覽器裡，不會上傳。清除瀏覽器資料或換裝置就看不到了。</p></div>
-<div><h3>最近七天的練習分鐘數</h3><div id="week"></div>
-<ul id="rows"></ul><div class="row" style="margin-top:12px"><button id="copy">複製全部紀錄</button><span id="msg" role="status" class="small"></span><button id="undo" hidden>復原刪除</button></div></div>
+<div class="view" id="v-plan" hidden>
+<section class="band peach"><div class="in">
+<h2>十四天入門，每天大約六分鐘以內</h2><p id="prog"></p>
+<div class="bar" style="background:light-dark(#fff,#0a262e);margin-bottom:18px"><i id="dbar" style="background:var(--red)"></i></div>
+<ol id="days" class="plain"></ol></div></section>
+<section class="band"><div class="in two">
+<div><h2>接在習慣後面，比較容易記得</h2><p>挑一件每天本來就會做的事，把練習接在它後面。</p>
+<label for="cue">做完這件事之後</label><select id="cue" style="display:block;margin:6px 0 12px"><option>刷完牙</option><option>吃完早餐</option><option>到學校坐下</option><option>吃完午餐</option><option>回到家放下包包</option><option>洗完澡</option><option>躺到床上</option></select>
+<label for="cuewhat">我就做</label><select id="cuewhat" style="display:block;margin:6px 0 14px"></select><p class="big" id="cuetext"></p></div>
+<div id="icsbox"><h2>加到手機行事曆</h2><p>下載後打開檔案，行事曆就會每天提醒你。</p>
+<label for="at">每天提醒時間</label><input type="time" id="at" value="21:30" style="display:block;margin:6px 0 14px"><button id="ics">下載提醒</button></div>
 </div></section>
+</div>
 
-<section class="band peach" id="evidence"><div class="in">
-<h2>有幫助，但不是萬靈丹</h2>
-<p>以下整理自美國國家補充與整合健康中心（NCCIH）與一篇呼吸練習的隨機試驗。NCCIH 也提醒，這個領域許多研究仍屬初步，或方法不夠嚴謹。</p>
+<div class="view" id="v-log" hidden>
+<section class="band"><div class="in">
+<h2>我的紀錄</h2><div id="stats"></div><p id="best"></p>
+<div class="two"><div><h3>現在感覺如何？</h3>
+<form id="form"><fieldset id="feels"><legend class="small">先選大方向</legend></fieldset><fieldset id="fine" style="margin-top:12px" hidden><legend class="small">更準確一點（可以不選）</legend></fieldset>
+<label for="note" style="display:block;margin-top:16px">想記下什麼（可以不寫）</label><textarea id="note" maxlength="500"></textarea><button class="go">記下來</button></form>
+<p class="small" style="margin-top:16px" id="where"></p></div>
+<div><div class="row" style="justify-content:space-between"><h3 id="month"></h3><span><button class="txt" id="mprev">上個月</button><button class="txt" id="mnext">下個月</button></span></div>
+<div id="cal"></div><p class="small">顏色越深，練習越久。點日期只看那一天。</p></div></div>
+<div style="margin-top:36px"><h3 id="rowtitle">全部紀錄</h3><ul id="rows" class="plain"></ul>
+<div class="row" style="margin-top:14px"><button id="more">顯示更多</button><button id="undo" hidden>復原刪除</button><span id="msg" role="status" class="small"></span></div>
+<div class="row" style="margin-top:14px"><button id="copy">複製紀錄</button><span class="row dl"><button id="csv">下載表格</button><button id="bak">下載備份</button></span><label class="file">還原備份<input type="file" id="imp" accept=".json,application/json"></label><button id="wipe">清除全部</button></div></div>
+</div></section>
+</div>
+
+<div class="view" id="v-learn" hidden>
+<section class="band"><div class="in"><h2>正念是什麼？</h2>
+<p>有意識地留意此刻發生的事，包括念頭、情緒和身體感覺，並且先不評價。常見的正念減壓課程（MBSR）由喬．卡巴金（Jon Kabat-Zinn）發展，為期八週，去除了宗教脈絡。</p>
+<div style="margin-top:22px">
+<details><summary>要把腦袋放空嗎？</summary><p>不用。念頭會一直出現。練習的是發現自己被帶走，然後回來。</p></details>
+<details><summary>一定要閉眼、盤腿嗎？</summary><p>不用。坐在椅子上、站著或躺著都可以。閉眼不安時，就張開眼睛看著前方地面。</p></details>
+<details><summary>注意呼吸反而不舒服，怎麼辦？</summary><p>換一個對象，例如腳底、手的觸感或周圍的聲音。呼吸不是每個人都適合的焦點。可以從「聆聽聲音」或「五感著陸」開始。</p></details>
+<details><summary>做完反而更煩，怎麼辦？</summary><p>先停下來，看看四周，感覺雙腳踩著地板。下次縮短時間，或改做正念行走。如果常常這樣，請和專業人員討論。</p></details>
+<details><summary>什麼時候做比較好？</summary><p>沒有標準答案。接在每天固定會做的事後面比較容易記得，時間有變動也沒關係。</p></details>
+<details><summary>漏掉幾天要重來嗎？</summary><p>不用。這個網站不計算連續天數，想到就接著做。</p></details>
+<details><summary>哪一種呼吸最好？</summary><p>選做起來舒服的。一項 84 名大學生的研究發現，每分鐘 6 次的呼吸比方塊呼吸和 4-7-8 更能提高心率變異，但三種方式對心情都沒有明顯改變。</p></details>
+</div></div></section>
+<section class="band peach"><div class="in"><h2>有幫助，但不是萬靈丹</h2>
+<p>美國國家補充與整合健康中心（NCCIH）提醒，這個領域許多研究仍屬初步，或方法不夠嚴謹。</p>
 <div class="facts">
 <div><b>142 組</b><p>2018 年的分析納入 142 組有診斷的參與者，共 12,000 多人。正念對焦慮和憂鬱的效果優於不治療，與有實證的療法相當。</p></div>
 <div><b>18 項</b><p>2019 年的分析納入 18 項研究、1,654 人。正念改善睡眠品質的效果優於衛教，與認知行為治療或運動沒有差別。</p></div>
-<div><b>約 8%</b><p>2020 年的回顧納入 83 項研究、6,703 人，約 8% 的人有負面感受，最常見的是焦慮和憂鬱。</p></div>
-</div>
-<p>循環嘆息的依據是 2023 年的試驗：約一百人每天練習 5 分鐘，持續 28 天。各組焦慮都下降，循環嘆息組的正向情緒比正念靜坐組增加更多。這項研究人數少、只追蹤四週，睡眠沒有明顯變化。</p>
-<div style="margin-top:28px">
-<details><summary>正念就是把腦袋放空嗎？</summary><p>不是。念頭會一直出現。練習的是發現自己被帶走，然後回到呼吸或身體。</p></details>
-<details><summary>這是宗教活動嗎？</summary><p>正念源自佛教禪修。常見的正念減壓課程（MBSR）由喬．卡巴金（Jon Kabat-Zinn）發展，去除了宗教脈絡，為期八週。本站的練習也不涉及信仰。</p></details>
-<details><summary>一定要閉眼、盤腿嗎？</summary><p>不用。坐在椅子上、站著或躺著都可以。閉眼不安時，就張開眼睛看著前方地面。</p></details>
-<details><summary>做完反而更煩，怎麼辦？</summary><p>先停下來，看看四周，感覺雙腳踩著地板。下次縮短時間，或改做五感著陸、正念行走。如果常常這樣，請和專業人員討論。</p></details>
-</div>
-<p class="small" style="margin-top:20px">資料來源：<a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety">NCCIH，冥想與正念的效果與安全性</a>（2022 年 6 月更新）；<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">Balban 等人，2023，Cell Reports Medicine</a></p>
+<div><b>約 8%</b><p>2020 年的回顧納入 83 項研究、6,703 人，約 8% 的人有負面感受，最常見的是焦慮和憂鬱。</p></div></div>
+<h3>呼吸練習</h3><p>2023 年彙整隨機試驗的分析發現，呼吸練習組的壓力比對照組低，效果屬於小到中等。循環嘆息的依據是同年另一項試驗：約一百人每天練習 5 分鐘，持續 28 天，正向情緒比正念靜坐組增加更多，但人數少，也只追蹤四週。</p>
+<h3>慈心練習</h3><p>2008 年的研究中，每天練習慈心、持續七週的人，日常的正向情緒逐漸增加，等候組則沒有。</p>
 </div></section>
+<section class="band"><div class="in"><h2>資料來源</h2><ul class="src">
+<li><a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety">NCCIH：冥想與正念的效果與安全性</a>（2022 年 6 月更新）</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">Balban 等人（2023）：循環嘆息與正念靜坐的比較</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/">呼吸練習與壓力的統合分析（2023）</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/39864026/">三種呼吸方式的比較（2025）</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 學校正念試驗（2022）</a></li>
+<li><a href="https://ggia.berkeley.edu/practice/loving_kindness_meditation">柏克萊 Greater Good in Action：慈心練習</a></li>
+<li><a href="https://takingcharge.csh.umn.edu/how-try-mindful-moment-rain">明尼蘇達大學：RAIN 練習</a></li>
+<li><a href="https://health.tvbs.com.tw/regimen/353716">漸進式肌肉放鬆的做法（TVBS 健康網）</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8734923/">把冥想接在日常習慣之後的隨機試驗（2021）</a></li>
+</ul><p class="small">引導詞為本站依常見做法改寫，並非上述單位的官方版本。</p></div></section>
+</div>
 
-<section class="band lake" id="help"><div class="in two">
-<div><h2>難受的時候，找人陪你</h2>
-<p>這裡的練習不能取代醫療或心理治療，也請不要因此自行停藥。</p>
-<p>如果你有創傷經驗、恐慌、精神疾病，或正在接受治療，建議先和醫師或心理師談談。心臟或呼吸方面有狀況、或正在懷孕時，請避開需要憋氣的方塊呼吸。</p>
-<p>開車或操作機器時不要練習。</p></div>
-<ul class="tel">
+<div class="view" id="v-teach" hidden>
+<section class="band"><div class="in"><h2>在課堂或團體帶領</h2>
+<p>先把期待放對：英國 MYRIAD 試驗在 84 所學校、8,376 名青少年中比較，全班一起上正念課，一年後在憂鬱風險、社會情緒和幸福感上，沒有比原本的課程更好。適合當作學生可以自由選用的工具，不適合當成全班的心理健康處方。</p>
+<div class="two" style="margin-top:26px">
+<div><h3>帶領前</h3><ul><li>說明要做什麼、做多久，參加與否都可以。</li><li>給不參加的人一個安靜的選項，例如畫畫或看書。</li><li>自己先完整做過一次。</li><li>先和輔導老師確認，有沒有需要特別留意的學生。</li></ul>
+<h3>帶領時</h3><ul><li>眼睛張開或閉上都可以，姿勢也可以自己選。</li><li>除了呼吸，也提供腳底、手或聲音當作焦點。</li><li>用邀請的語氣，例如「如果你願意」。</li><li>時間短一點，從一分鐘開始。</li></ul></div>
+<div><h3>需要留意的反應</h3><ul><li>握拳、冒汗、不停張望。</li><li>表情變得木然，或整個人縮起來。</li><li>有人這樣時，不要當眾點名。請全班張開眼睛、看看四周，結束後私下關心。</li></ul>
+<h3>帶領後</h3><ul><li>分享採自願，不評分、不檢查有沒有做。</li><li>不舒服的經驗也可以說，不用只講好的。</li><li>有學生提到受傷、受暴或想死，依校內通報流程處理，並聯絡輔導室。</li></ul></div></div>
+</div></section>
+<section class="band peach"><div class="in"><h2>三個現成流程</h2><p>按「大字投影」會直接開始並放大文字，適合接投影機。</p><div id="class"></div>
+<div style="margin-top:28px"><h3>可以照著念的開場</h3><p>「接下來我們花一點時間安靜下來。你可以跟著做，也可以安靜坐著休息。眼睛張開或閉上都可以。中間覺得不舒服，隨時可以停，看看窗外或摸摸桌子就好。」</p>
+<h3>討論題</h3><ul><li>剛才你注意到什麼？沒有特別的感覺也是答案。</li><li>什麼時候最容易分心？你怎麼發現的？</li><li>生活中哪個時刻，可能用得到這個練習？</li></ul></div>
+<button class="noprint" id="print">列印這一頁</button>
+<p class="small" style="margin-top:18px">參考：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 試驗</a>、<a href="https://www.mindful.org/8-tips-and-scripts-for-trauma-informed-mindfulness-teaching/">創傷知情的正念帶領建議</a>、<a href="https://pepper-mt.oise.utoronto.ca/data/note/811704/David%20Treleaven%20Trauma-Sensitive%20Mindfulness%20Checklist.pdf">Treleaven 創傷敏感正念檢核表</a>。流程與台詞為本站撰寫。</p>
+</div></section>
+</div>
+
+<div class="view" id="v-help" hidden>
+<section class="band lake"><div class="in two">
+<div><h2>難受的時候，找人陪你</h2><p>不用等到很嚴重才打。學生也可以直接找學校輔導室，或告訴一位信任的大人。</p>
+<button class="go" id="calmnow">我現在很慌，帶我做五感著陸</button></div>
+<ul class="tel plain">
+<li><a href="tel:119">119</a><span>有立即危險時，請馬上撥打或前往急診</span></li>
 <li><a href="tel:1925">1925</a><span>安心專線，24 小時免費</span></li>
 <li><a href="tel:1995">1995</a><span>生命線，24 小時</span></li>
-<li><a href="tel:1980">1980</a><span>張老師，有固定服務時段</span></li>
-<li><a href="tel:119">119</a><span>有立即危險時，請馬上撥打或前往急診</span></li>
-</ul></div></section>
+<li><a href="tel:1980">1980</a><span>張老師，有固定時段，晚間最晚到 21:30，週日到 17:00</span></li>
+<li><a href="tel:113">113</a><span>保護專線，24 小時。遭受家暴、性侵害、性騷擾，或兒少受到不當對待</span></li></ul></div></section>
+<section class="band"><div class="in two">
+<div><h2>免費心理諮商</h2><p>衛福部方案提供 15 到 45 歲民眾每人 3 次免費諮商（2026 年）。合作機構可以在<a href="https://sps.mohw.gov.tw/mhs">方案網站</a>查詢，或撥 1925 詢問。各機構名額不同，預約前請先確認。</p>
+<p>媒體報導 2027 年規畫延伸到 12 歲，請以衛福部公告為準。未滿 15 歲可以先找學校輔導室。</p><p class="small">資料整理於 2026 年 12 月。</p></div>
+<div><h2>使用前請留意</h2><ul><li>這裡的練習不能取代醫療或心理治療，也請不要因此自行停藥。</li><li>有創傷經驗、恐慌、精神疾病，或正在接受治療，建議先和醫師或心理師談談。</li><li>心臟或呼吸有狀況、或正在懷孕，請避開方塊呼吸和 4-7-8 等需要憋氣的方式。</li><li>開車或操作機器時不要練習。</li></ul></div>
+</div></section>
+</div>
 </main>
-<footer><div class="in">湖邊正念。自我練習與教育用途，電話為台灣地區服務。</div></footer>
+<div id="mini" hidden><span id="mtext"></span><button id="mgo">暫停</button><button id="mback">回到練習</button></div>
+<footer><div class="in">湖邊正念。自我練習與教育用途，電話為台灣地區服務。<span id="keys">鍵盤：空白鍵開始或暫停，左右鍵換步驟，F 全螢幕，Esc 離開。</span></div></footer>
 
-<script>
-{
-const $=i=>document.getElementById(i),store={get(k,d){try{return JSON.parse(localStorage.getItem('mind-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('mind-'+k,JSON.stringify(v))}catch{}}};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
-// 每段：[名稱, 秒數, 太陽起點, 太陽終點]
-const PATS=[
- {id:'slow',name:'緩和呼吸',desc:'吸 4 秒，呼 6 秒。不用吸到滿，舒服就好。',seg:[['吸氣',4,0,1],['呼氣',6,1,0]]},
- {id:'sigh',name:'循環嘆息',desc:'用鼻子吸氣，再補一小口，然後用嘴巴慢慢呼完。',seg:[['吸氣',3,0,.8],['再吸一點',1,.8,1],['慢慢呼氣',6,1,0]]},
- {id:'box',name:'方塊呼吸',desc:'吸、停、呼、停，各 4 秒。憋氣不舒服就改用緩和呼吸。',seg:[['吸氣',4,0,1],['停',4,1,1],['呼氣',4,1,0],['停',4,0,0]]}];
-const GUIDES=[
- {id:'space',name:'三分鐘呼吸空間',info:'坐著或站著都可以，適合換事情做的空檔。',steps:[
-  ['坐穩，或站好。肩膀放鬆，眼睛閉上或看著前方地面。',15],
-  ['問問自己：現在有什麼念頭？什麼情緒？身體哪裡緊？知道就好，不用改變。',45],
-  ['把注意力移到呼吸，選一個最明顯的位置，鼻尖、胸口或肚子。',20],
-  ['一口一口跟著。跑掉了，就從下一口氣重新開始。',40],
-  ['把注意力擴大到整個身體，感覺坐姿、表情，還有身體周圍的空間。',45],
-  ['慢慢張開眼睛。帶著這份留意，去做下一件事。',15]]},
- {id:'body',name:'身體掃描',info:'躺著或坐著，睡前也能做。',steps:[
-  ['找個舒服的姿勢。感覺身體被椅子或床撐住的地方。',30],
-  ['注意力放到雙腳。腳趾、腳底、腳跟，是溫的、涼的，還是沒什麼感覺？都可以。',45],
-  ['往上到小腿、膝蓋、大腿。留意重量，還有和衣服接觸的感覺。',45],
-  ['來到骨盆和肚子。感覺肚子隨呼吸起伏。',40],
-  ['來到胸口和背部。哪裡緊，就在那裡多停一口氣，不必硬要放鬆。',45],
-  ['來到雙手、手臂和肩膀。讓肩膀的重量往下沉。',40],
-  ['來到脖子、下巴、眼睛和額頭。牙齒可以不用咬著。',40],
-  ['最後，感覺整個身體一起呼吸。動動手指和腳趾，慢慢回來。',35]]},
- {id:'five',name:'五感著陸',info:'心慌、思緒很亂的時候用，全程張開眼睛。',steps:[
-  ['雙腳踩地。看看四周，找出 5 樣看得到的東西，在心裡說出名稱。',35],
-  ['找出 4 樣摸得到的東西。實際摸一下，是粗的、滑的，還是冰的？',35],
-  ['聽聽看，找出 3 種聲音。遠的、近的都算。',30],
-  ['找出 2 種氣味。聞不到的話，想兩種你喜歡的味道。',25],
-  ['留意嘴裡的 1 種味道，或喝一口水。',25],
-  ['再感覺一次雙腳。你在這裡。',15]]},
- {id:'walk',name:'正念行走',info:'找一段安全、可以來回走的路，十步左右就夠。',steps:[
-  ['先站著，感覺腳底和地面接觸，體重平均放在兩腳。',30],
-  ['開始慢慢走。留意腳跟抬起、腳往前、腳掌落下。',60],
-  ['走到底就停一下，感覺自己站著，再轉身。',30],
-  ['繼續走。分心了，就回到下一步的腳底。',75],
-  ['抬起視線，把看到的、聽到的也包含進來。',45],
-  ['停下來，感覺身體現在和開始時有什麼不同。',20]]},
- {id:'eat',name:'正念飲食',info:'準備一小口食物，例如一顆葡萄乾或一片水果。',steps:[
-  ['把食物放在手心，像第一次看到它。看顏色、紋路和光澤。',30],
-  ['用手指輕輕摸，感覺軟硬和表面。',20],
-  ['拿到鼻子前聞一聞。嘴巴或肚子有反應嗎？',20],
-  ['放進嘴裡，先不咬，用舌頭感覺它的形狀。',25],
-  ['慢慢咬下去。留意味道和口感怎麼變化。',35],
-  ['準備好再吞，感覺它滑下喉嚨。想一想，這和平常吃東西有什麼不同？',30]]}];
-const DAYS=[['b','slow','先熟悉吸 4 呼 6 的節奏'],['g','space','練習停下來看看自己'],['g','five','用感官回到當下'],['g','body','從腳到頭走一遍'],['b','sigh','試試比較長的呼氣'],['g','walk','讓身體動起來'],['g','eat','專心吃一口，再選出最喜歡的練習']];
-const FEELS=['平靜','開心','普通','疲累','煩躁','焦慮','難過'];
-
-// 鐘聲
-let ac;const bell=(f=528,v=.16)=>{if(!$('snd').checked)return;try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();for(const[m,g]of[[1,1],[2.76,.3]]){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+3)}}catch{}};
-const hush=()=>window.speechSynthesis?.cancel();
-const speak=t=>{if(!$('voice').checked||!window.speechSynthesis)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.8;speechSynthesis.speak(u)};
-if(!window.speechSynthesis)$('voicebox').hidden=true;
-
-const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const sum=a=>a.reduce((x,y)=>x+y[1],0);
-let pat=PATS.find(p=>p.id===store.get('pat'))||PATS[0],mins=store.get('mins',3),guide=GUIDES[0];
-// 同一時間只有一個練習在進行
-let run=null,lock=null;
-const total=k=>k==='b'?Math.ceil(mins*60/sum(pat.seg))*sum(pat.seg):sum(guide.steps);
-const at=(segs,t)=>{let i=0;while(i<segs.length-1&&t>=segs[i][1]){t-=segs[i][1];i++}return[i,t]};
-const sun=y=>{const m=calm.matches?.6:y;$('sun').setAttribute('transform',`translate(0 ${370-210*m})`);$('glint').setAttribute('opacity',(.3+.7*m).toFixed(2))};
-function draw(){
- const b=run?.k==='b'?run:null,g=run?.k==='g'?run:null;
- $('bgo').textContent=!b?'開始':b.on?'暫停':'繼續';$('ggo').textContent=!g?'開始':g.on?'暫停':'繼續';
- $('bend').disabled=!b;$('gend').disabled=!g;
- if(b){const[i,t]=at(pat.seg,b.el%sum(pat.seg)),s=pat.seg[i],e=(1-Math.cos(Math.PI*t/s[1]))/2;
-  $('pname').textContent=s[0];$('pnum').textContent=Math.ceil(s[1]-t);sun(s[2]+(s[3]-s[2])*e);
-  $('bbar').style.width=100*b.el/total('b')+'%';$('bleft').textContent='剩下 '+clock(Math.ceil(total('b')-b.el));
-  if(b.i!==i){b.i=i;if(b.on)bell(s[3]>s[2]?528:s[3]<s[2]?396:462,.06)}
- }else{$('pnum').textContent='';$('bbar').style.width=0;$('bleft').textContent='全長 '+clock(total('b'));sun(.62)}
- const[i,t]=at(guide.steps,g?g.el:0);
- if($('say').textContent!==guide.steps[i][0])$('say').textContent=guide.steps[i][0];
- $('ginfo').textContent=g?`第 ${i+1} 步，共 ${guide.steps.length} 步。剩下 ${clock(Math.ceil(total('g')-g.el))}`:`${guide.info}全長 ${clock(total('g'))}。`;
- $('gbar').style.width=(g?100*g.el/total('g'):0)+'%';$('gprev').disabled=!g||i===0;$('gnext').disabled=!g||i===guide.steps.length-1;
- if(g&&g.i!==i){g.i=i;if(g.on){bell();speak(guide.steps[i][0])}}
-}
-async function awake(on){try{if(on)lock=await navigator.wakeLock.request('screen');else{await lock?.release();lock=null}}catch{}}
-function stop(done){
- if(!run)return;const{k,el}=run,name=k==='b'?pat.name:guide.name;run=null;hush();awake(false);
- const saved=done||el>=60;if(saved)add({name,sec:Math.round(el)});
- draw();
- if(k==='b')$('pname').textContent=done?'完成了':'準備好了';
- if(done){bell(396,.2);const t='完成了，已經加進你的紀錄。';k==='b'?$('bleft').textContent=t:$('ginfo').textContent=t}
-}
-function toggle(k){
- if(run?.k===k){run.on=!run.on;run.last=performance.now();if(!run.on)hush();awake(run.on)}
- else{stop();run={k,el:0,on:true,last:performance.now(),i:-1};awake(true)}
- draw();
-}
-setInterval(()=>{if(!run?.on)return;const n=performance.now();run.el+=(n-run.last)/1000;run.last=n;if(run.el>=total(run.k)){run.el=total(run.k);stop(true)}else draw()},50);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run?.on)awake(true)});
-
-const picks=(box,name,arr,cur,fn)=>{$(box).insertAdjacentHTML('beforeend',arr.map(([v,l])=>`<label class="pick"><input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v===cur?'checked':''}><span>${l}</span></label>`).join(''));$(box).onchange=e=>fn(e.target.value)};
-function setPat(id){if(run?.k==='b')stop();pat=PATS.find(p=>p.id===id);store.set('pat',id);$('pat-'+id).checked=true;$('bdesc').textContent=pat.desc;$('pname').textContent='準備好了';draw()}
-function setGuide(id){if(run?.k==='g')stop();guide=GUIDES.find(g=>g.id===id);$('gname').textContent=guide.name;document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));draw()}
-picks('pats','pat',PATS.map(p=>[p.id,p.name]),pat.id,setPat);
-picks('mins','min',[1,3,5,10].map(m=>[m,m+' 分鐘']),mins,v=>{if(run?.k==='b')stop();mins=+v;store.set('mins',mins);$('pname').textContent='準備好了';draw()});
-picks('feels','feel',FEELS.map(f=>[f,f]),null,()=>{});
-$('list').innerHTML=GUIDES.map(g=>`<button data-id="${g.id}"><span>${g.name}</span><span>${clock(sum(g.steps))}</span></button>`).join('');
-$('list').onclick=e=>{const b=e.target.closest('button');if(b)setGuide(b.dataset.id)};
-$('bgo').onclick=()=>toggle('b');$('ggo').onclick=()=>toggle('g');$('bend').onclick=$('gend').onclick=()=>stop();
-const jump=d=>{const[i]=at(guide.steps,run.el);run.el=sum(guide.steps.slice(0,i+d));draw()};
-$('gprev').onclick=()=>jump(-1);$('gnext').onclick=()=>jump(1);
-$('voice').onchange=()=>{if(!$('voice').checked)hush();else if(run?.k==='g'&&run.on)speak(guide.steps[run.i][0])};
-
-// 七天
-let ticks=store.get('days',[]);
-$('days').innerHTML=DAYS.map(([k,id,why],i)=>`<li><label class="chk"><input type="checkbox" id="day-${i}" ${ticks.includes(i)?'checked':''}>第 ${i+1} 天</label><p><b>${(k==='b'?PATS:GUIDES).find(x=>x.id===id).name}</b>，${why}</p><button data-i="${i}" aria-label="前往第 ${i+1} 天的練習">去練習</button></li>`).join('');
-$('days').onchange=e=>{const i=+e.target.id.slice(4);ticks=e.target.checked?[...ticks,i]:ticks.filter(x=>x!==i);store.set('days',ticks)};
-$('days').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[k,id]=DAYS[b.dataset.i];k==='b'?setPat(id):setGuide(id);$(k==='b'?'breathe':'practice').scrollIntoView();$(k==='b'?'bgo':'ggo').focus({preventScroll:true})};
-
-// 紀錄
-let recs=store.get('recs',[]),gone=null;
-const when=t=>new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-const line=r=>r.name?`${r.name}，${r.sec<60?r.sec+' 秒':Math.round(r.sec/60)+' 分鐘'}`:[r.feel,r.note].filter(Boolean).join('：');
-function add(r){recs=[{id:Date.now()+'-'+Math.random().toString(36).slice(2,6),t:Date.now(),...r},...recs];keep()}
-function keep(){store.set('recs',recs);show()}
-function show(){
- const w=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const s=d.toDateString();return{l:i===6?'今天':'週'+'日一二三四五六'[d.getDay()],m:recs.reduce((a,r)=>a+(r.sec&&new Date(r.t).toDateString()===s?r.sec:0),0)/60}});
- const top=Math.max(5,...w.map(x=>x.m));
- $('week').innerHTML=w.map(x=>`<div><span>${x.m?Math.max(1,Math.round(x.m)):0}</span><i style="height:${x.m/top*125}px"></i><span>${x.l}</span></div>`).join('');
- $('rows').innerHTML=recs.map(r=>`<li><div><span class="small">${when(r.t)}</span><br>${esc(line(r))}</div><button data-id="${esc(r.id)}">刪除</button></li>`).join('')||'<li>還沒有紀錄。完成一次練習，這裡就會出現第一筆。</li>';
- $('copy').disabled=!recs.length;
-}
-$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;gone=recs.find(r=>r.id===b.dataset.id);recs=recs.filter(r=>r!==gone);keep();$('undo').hidden=false;$('msg').textContent='已刪除'};
-$('undo').onclick=()=>{recs=[...recs,gone].sort((a,b)=>b.t-a.t);keep();$('undo').hidden=true;$('msg').textContent='已復原'};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(recs.map(r=>when(r.t)+' '+line(r)).join('\n'));$('msg').textContent='已複製'}catch{$('msg').textContent='無法複製，請手動選取文字'}};
-$('note').value=store.get('draft','');$('note').oninput=()=>store.set('draft',$('note').value);
-$('form').onsubmit=e=>{e.preventDefault();const feel=document.querySelector('[name=feel]:checked')?.value||'',note=$('note').value.trim();if(!feel&&!note){$('msg').textContent='先選一個感受，或寫一句話';return}add({feel,note});e.target.reset();$('note').value='';store.set('draft','');$('undo').hidden=true;$('msg').textContent='已記下'};
-setGuide('space');setPat(pat.id);show();
-}
-</script>
+<dialog id="done" aria-labelledby="dtitle"><h2 id="dtitle">完成了</h2><p id="dtext"></p>
+<fieldset id="after"><legend>和練習前比起來</legend></fieldset><p id="dtip" style="margin-top:14px" hidden>謝謝你告訴自己實話。先看看四周、喝口水，下次可以縮短時間或換一種。如果還是很難受，<a href="#help" id="dhelp">這裡有人可以陪你</a>。</p>
+<label for="dnote" style="display:block;margin-top:14px">想記下什麼（可以不寫）</label><textarea id="dnote" maxlength="500"></textarea>
+<div class="row"><button class="go" id="dsave">存好</button><button id="dskip">略過</button></div></dialog>
+<dialog id="setbox" aria-labelledby="stitle"><h2 id="stitle">設定</h2><div id="sets"></div>
+<div class="row" style="margin-top:18px"><button class="go" id="setok">完成</button></div></dialog>
+<dialog id="ask" aria-labelledby="atitle"><h2 id="atitle">清除全部紀錄？</h2><p>這台裝置上的練習紀錄、心情和計畫進度都會刪除，無法復原。需要的話，請先下載備份。</p><div class="row"><button class="go" id="askyes">清除</button><button id="askno">取消</button></div></dialog>
+<script src="data.js"></script><script src="app.js"></script>
 </body>
 </html>
