@@ -1,5 +1,5 @@
 // 離線使用：有網路時拿最新版，沒網路時用上次存的
-const NAME='mindlake-v2',FILES=['./','index.html','style.css','data.js','app.js','icon.svg','icon-192.png','manifest.webmanifest'];
+const NAME='mindlake-v3',FILES=['./','index.html','style.css','data.js','app.js','icon.svg','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES)))});
 // 同一網域還有其他網站，只清自己的快取
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('mindlake-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>clients.claim())));

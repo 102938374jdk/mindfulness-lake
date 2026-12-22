@@ -14,7 +14,8 @@ const sum=a=>a.reduce((x,y)=>x+y[1],0);
 /* 聲音 */
 let ac,master,amb;
 function audio(){ac??=new(window.AudioContext||webkitAudioContext)();if(!master){master=ac.createGain();master.connect(ac.destination)}master.gain.value=set.vol/60;ac.resume();return ac}
-function bell(f=528,v=.16){if(!set.bell)return;try{const a=audio(),t=a.currentTime;for(const[m,g]of[[1,1],[2.76,.3]]){const o=a.createOscillator(),n=a.createGain();o.frequency.value=f*m;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(v*g,t+.02);n.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(n).connect(master);o.start(t);o.stop(t+3)}}catch{}}
+const quiet=()=>run?.k==='g'&&guide.quiet;
+function bell(f=528,v=.16){if(!set.bell||quiet())return;try{const a=audio(),t=a.currentTime;for(const[m,g]of[[1,1],[2.76,.3]]){const o=a.createOscillator(),n=a.createGain();o.frequency.value=f*m;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(v*g,t+.02);n.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(n).connect(master);o.start(t);o.stop(t+3)}}catch{}}
 const AMB={none:'沒有',wave:'湖水',rain:'雨聲',wind:'風聲'};
 function ambient(on){
  if(amb){const x=amb;amb=null;try{x.g.gain.setTargetAtTime(0,ac.currentTime,.3);setTimeout(()=>x.n.forEach(s=>s.stop()),1500)}catch{}}
@@ -26,10 +27,11 @@ function ambient(on){
   f.type=K[0];f.frequency.value=K[1];g.gain.setValueAtTime(0,a.currentTime);g.gain.linearRampToValueAtTime(K[2],a.currentTime+2);o.frequency.value=K[3];og.gain.value=K[4];o.connect(og).connect(g.gain);
   s.connect(f).connect(g).connect(master);s.start();o.start();amb={g,n:[s,o]}}catch{}
 }
-const buzz=p=>{if(set.vib)try{navigator.vibrate?.(p)}catch{}};
+const buzz=p=>{if(set.vib&&!quiet())try{navigator.vibrate?.(p)}catch{}};
 const hush=()=>window.speechSynthesis?.cancel();
-const speak=t=>{if(!$('voice').checked||!window.speechSynthesis)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=+set.rate;speechSynthesis.speak(u)};
-if(!window.speechSynthesis)$('voicebox').hidden=true;
+const speak=t=>{if(!$('voice').checked||!window.speechSynthesis)return;hush();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';const vs=speechSynthesis.getVoices(),v=vs.find(x=>/^zh[-_]TW/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang));if(v)u.voice=v;u.rate=+set.rate;speechSynthesis.speak(u)};
+if(!window.speechSynthesis)$('voicebox').hidden=true;else speechSynthesis.getVoices();
+$('voice').checked=store.get('voice',false);
 
 /* 練習引擎：同一時間只有一個在進行。b 呼吸、g 引導、t 靜坐 */
 let own=store.get('own',[4,2,6,0]);
@@ -66,10 +68,13 @@ function draw(){
 }
 async function awake(on){try{if(on)lock=await navigator.wakeLock.request('screen');else{await lock?.release();lock=null}}catch{}}
 function stop(done){
- if(!run)return;const{k,el}=run,name=nameOf(k);run=null;hush();ambient(false);awake(false);full(null);draw();
+ if(!run)return;const{k,el}=run,name=nameOf(k),q=quiet(),id=k==='t'?'':k+'-'+(k==='b'?pat.id:guide.id);run=null;hush();ambient(false);awake(false);full(null);draw();
  if(k==='b')text('pname','準備好了');
- if(done){bell(396,.2);buzz([120,80,120])}
- if(done||el>=60)ask(add({name,sec:Math.round(el)}),done);
+ if(done&&!q){bell(396,.2);buzz([120,80,120])}
+ if(done||el>=60){if(id){store.set('last',id);again()}
+  // 從計畫頁開始並做完，就自動幫忙打勾
+  if(done&&plan&&plan.key===id&&!ticks.includes(plan.i)){ticks=[...ticks,plan.i];store.set('days',ticks);days();plan=null}
+  const r=add({name,sec:Math.round(el)});if(!(done&&q))ask(r,done)}
 }
 function toggle(k){
  if(run?.k===k){run.on=!run.on;run.last=performance.now();if(!run.on)hush()}
@@ -83,7 +88,7 @@ $('bend').onclick=$('gend').onclick=$('tend').onclick=()=>stop();
 $('mback').onclick=()=>{const k=run.k;go(k==='b'?'home':'practice');$(k==='t'?'sit':k==='g'?'stage':'breathe').scrollIntoView()};
 const jump=d=>{const[i]=at(steps(),Math.max(0,run.el));if(i+d<0||i+d>=steps().length)return;run.el=sum(steps().slice(0,i+d));draw()};
 $('gprev').onclick=()=>jump(-1);$('gnext').onclick=()=>jump(1);
-$('voice').onchange=()=>{if(!$('voice').checked)hush();else if(run?.k==='g'&&run.on&&run.i>=0)speak(steps()[run.i][0])};
+$('voice').onchange=()=>{store.set('voice',$('voice').checked);if(!$('voice').checked)hush();else if(run?.k==='g'&&run.on&&run.i>=0)speak(steps()[run.i][0])};
 
 /* 全螢幕 */
 function full(id){
@@ -122,8 +127,10 @@ picks('mins','min',[1,3,5,10].map(m=>[m,m+' 分鐘']),mins,v=>{if(run?.k==='b')s
 $('own').innerHTML=['吸氣','停','呼氣','停'].map((n,i)=>`<label>${n}<select id="own-${i}">${[...Array(11).keys()].filter(x=>i%2||x>1).map(x=>`<option ${x===own[i]?'selected':''}>${x}</option>`).join('')}</select></label>`).join('');
 $('own').onchange=()=>{if(run?.k==='b')stop();own=[0,1,2,3].map(i=>+$('own-'+i).value);store.set('own',own);PO.seg=ownSeg();draw()};
 const item=(key,sub)=>`<div class="item"><p><b>${find(key).name}</b>（${lenOf(key)}）${sub?'<br>'+sub:''}</p><button data-key="${key}">去練習</button></div>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(b)open(b.dataset.key)});
-picks('need','need',NEEDS.map((n,i)=>[i,n[0]]),null,i=>{const n=NEEDS[i];$('recs').hidden=false;$('recs').innerHTML=`<p style="margin:16px 0 4px">${n[1]}</p>`+n[2].map(k=>item(k,k[0]==='g'?find(k).info:find(k).desc)).join('')});
+let plan=null;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-key]');if(!b)return;plan=b.dataset.day?{i:+b.dataset.day,key:b.dataset.key}:null;open(b.dataset.key)});
+function again(){const k=store.get('last','');const x=/^[bg]-/.test(k)&&find(k);$('again').hidden=!x;if(x)$('again').innerHTML=`<p>上次做的是<b>${x.name}</b></p><button data-key="${k}">再做一次</button>`}
+picks('need','need',NEEDS.map((n,i)=>[i,n[0]]),null,i=>{const n=NEEDS[i];$('recs').hidden=false;$('recs').innerHTML=!n[2].length?`<p style="margin:16px 0 4px"><b>${n[1]}</b></p>`+[['1925','安心專線，24 小時免費'],['1995','生命線，24 小時'],['119','有立即危險時，請馬上撥打']].map(x=>`<div class="item"><p><a href="tel:${x[0]}"><b>${x[0]}</b></a>　${x[1]}</p></div>`).join('')+'<p style="margin-top:14px">也可以找學校輔導室，或告訴一位信任的大人。<a href="#help">看更多求助管道</a></p>':`<p style="margin:16px 0 4px">${n[1]}</p>`+n[2].map(k=>item(k,k[0]==='g'?find(k).info:find(k).desc)).join('')});
 const now=new Date();let mi=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%MINI.length;
 const mini=()=>{text('minitext',MINI[mi]);text('minimsg','');$('minidone').disabled=false};
 $('mininext').onclick=()=>{mi=(mi+1)%MINI.length;mini()};
@@ -145,7 +152,7 @@ $('tmin').onchange=$('tint').onchange=()=>{if(run?.k==='t')stop();sit=[+$('tmin'
 
 /* 計畫 */
 let ticks=store.get('days',[]);
-function days(){$('days').innerHTML=DAYS.map(([k,why],i)=>`<li><label class="chk"><input type="checkbox" id="day-${i}" ${ticks.includes(i)?'checked':''}>第 ${i+1} 天</label><p><b>${find(k).name}</b>，${why}</p><button data-key="${k}" aria-label="前往第 ${i+1} 天的練習">去練習</button></li>`).join('');prog()}
+function days(){$('days').innerHTML=DAYS.map(([k,why],i)=>`<li><label class="chk"><input type="checkbox" id="day-${i}" ${ticks.includes(i)?'checked':''}>第 ${i+1} 天</label><p><b>${find(k).name}</b>，${why}</p><button data-key="${k}" data-day="${i}" aria-label="前往第 ${i+1} 天的練習">去練習</button></li>`).join('');prog()}
 function prog(){const n=ticks.length;text('prog',n===0?'漏掉一天沒關係，從下一個還沒做的接著做。':n>=DAYS.length?'十四天都完成了。接下來留下最喜歡的一兩個，繼續做就好。':`已完成 ${n} 天，還有 ${DAYS.length-n} 天。漏掉沒關係，接著做就好。`);$('dbar').style.width=100*n/DAYS.length+'%'}
 $('days').onchange=e=>{const i=+e.target.id.slice(4);ticks=e.target.checked?[...ticks,i]:ticks.filter(x=>x!==i);store.set('days',ticks);prog()};
 const ALL=[...PATS.filter(p=>p.id!=='own').map(p=>'b-'+p.id),...GUIDES.map(g=>'g-'+g.id)];
@@ -158,7 +165,7 @@ const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth
 $('ics').onclick=()=>{const d=ymd(new Date()).replace(/-/g,''),t=($('at').value||'21:30').replace(':','')+'00';
  save('正念提醒.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//mindfulness-lake//TW','BEGIN:VEVENT',`UID:${Date.now()}@mindfulness-lake`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${d}T${t}`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:正念練習','DESCRIPTION:https://102938374jdk.github.io/mindfulness-lake/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:正念練習','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'))};
 // 內嵌預覽不能下載或列印，就不顯示按鈕
-if(framed){$('icsbox').hidden=true;document.querySelector('.dl').hidden=true;$('print').hidden=true}
+if(framed){$('icsbox').hidden=true;document.querySelector('.dl').hidden=true;$('print').hidden=true;$('printsheet').hidden=true}
 
 /* 紀錄 */
 let recs=store.get('recs',[]),gone=null,cur=new Date(now.getFullYear(),now.getMonth(),1),day=null,limit=15;
@@ -214,9 +221,11 @@ $('dsave').onclick=()=>{const a=document.querySelector('[name=after]:checked')?.
 $('dskip').onclick=$('dhelp').onclick=()=>{const a=document.querySelector('[name=after]:checked')?.value;if(a){last.after=a;keep()}$('done').close()};
 
 /* 帶領與求助 */
-$('class').innerHTML=[['g-stop','上課前收心，或下課太吵的時候'],['g-listen','適合第一次帶，不需要注意呼吸或身體'],['g-exam','段考、報告前，在座位上做']].map(([k,w])=>`<div class="item"><p><b>${find(k).name}</b>（${lenOf(k)}）<br>${w}</p><button class="noprint" data-show="${k}">大字投影</button></div>`).join('');
+$('class').innerHTML=[['g-stop','上課前收心，或下課太吵的時候'],['g-listen','適合第一次帶，不需要注意呼吸或身體'],['g-hand','適合靜不下來、不想閉眼的班級'],['g-stretch','久坐之後，或午休起來'],['g-exam','段考、報告前，在座位上做']].map(([k,w])=>`<div class="item"><p><b>${find(k).name}</b>（${lenOf(k)}）<br>${w}</p><button class="noprint" data-show="${k}">大字投影</button></div>`).join('');
 $('class').onclick=e=>{const k=e.target.dataset.show;if(!k)return;open(k);full('stage');if(run?.k!=='g')toggle('g')};
 $('print').onclick=()=>print();
+$('sheetrows').innerHTML='<tr><td></td><td></td><td>更平靜<br>差不多<br>更不舒服</td><td></td></tr>'.repeat(7);
+$('printsheet').onclick=()=>{const p=document.createElement('div');p.id='paper';p.className='ws';p.innerHTML=$('sheet').innerHTML;document.body.append(p);document.body.classList.add('sheet');addEventListener('afterprint',()=>{p.remove();document.body.classList.remove('sheet')},{once:true});print()};
 $('calmnow').onclick=()=>{open('g-five');if(run?.k!=='g')toggle('g')};
 
 /* 設定 */
@@ -239,6 +248,7 @@ $('sets').oninput=e=>{const k=e.target.id.slice(4);
 $('skip').onclick=e=>{e.preventDefault();$('main').focus()};
 $('openset').onclick=()=>$('setbox').showModal();$('setok').onclick=()=>$('setbox').close();
 
-apply();setPat(pat.id);setGuide(guide.id);list();days();cueText();mini();route();
+apply();setPat(pat.id);setGuide(guide.id);list();days();cueText();mini();again();route();
+setInterval(()=>{if(!run)apply()},6e5);
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
