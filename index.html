@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>湖邊正念練習</title>
-<meta name="claude:search" content="繁體中文的正念練習網站。依照現在的狀態找練習，跟著湖面上升降的太陽或月亮呼吸，或做十四種引導練習，再用月曆記錄。另有十四天計畫、課堂帶領指引與求助專線。畫面是湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
+<meta name="claude:search" content="繁體中文的正念練習網站。首頁只問現在感覺怎麼樣，選了就帶你做一個小練習，做完再看看變化。有呼吸、身體掃描、睡前放鬆等練習，並用月曆記錄。另有十四天計畫、課堂帶領指引與求助專線。畫面是湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
 <meta name="description" content="免費的繁體中文正念練習：呼吸、身體掃描、睡前放鬆、考前安定，不用註冊，紀錄只留在你的裝置。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="湖邊正念練習"><meta property="og:type" content="website">
-<meta property="og:description" content="跟著太陽慢慢呼吸。十四種引導練習，不用註冊。">
+<meta property="og:description" content="現在感覺怎麼樣？選一個，跟著做幾分鐘。不用註冊。">
 <meta property="og:url" content="https://102938374jdk.github.io/mindfulness-lake/">
 <meta property="og:image" content="https://102938374jdk.github.io/mindfulness-lake/cover.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f4350">
@@ -16,14 +16,12 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a id="skip" href="#home">跳到主要內容</a>
+<a id="skip" href="#main">跳到主要內容</a>
 <header class="lake"><div><a class="brand" href="#home">湖邊正念</a>
-<nav aria-label="主選單"><a href="#home">首頁</a><a href="#practice">練習</a><a href="#plan">計畫</a><a href="#log">紀錄</a><a href="#learn">知識</a><a href="#teach">帶領</a><a href="#help">求助</a></nav>
-<button class="txt" id="openset">設定</button></div></header>
+<nav aria-label="主選單"><a href="#home">開始</a><a href="#practice">所有練習</a><a href="#log">我的紀錄</a><a href="#help">求助</a></nav></div></header>
 <main id="main" tabindex="-1" style="outline:0">
-
 <div class="view" id="v-home">
-<section id="breathe" class="lake" aria-label="呼吸練習">
+<section id="breathe" class="lake">
 <svg id="scene" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="湖景，太陽或月亮隨吸氣升起、隨呼氣落下，一個人坐在木棧道上">
 <defs>
 <linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
@@ -49,74 +47,56 @@
 <g fill="#07232b"><rect x="315" y="520" width="13" height="44" rx="6"/><rect x="367" y="552" width="12" height="38" rx="6"/></g>
 </svg>
 <div class="panel">
-<h1 id="hello">跟著太陽，慢慢呼吸</h1>
-<p id="bdesc"></p>
-<div><div id="phase"><span id="pname">準備好了</span><span id="pnum"></span></div>
-<div class="bar"><i id="bbar"></i></div><p class="small" id="bleft" style="margin-top:8px"></p></div>
-<div class="row"><button class="go" id="bgo">開始</button><button id="bend" disabled>結束</button><button id="bfull">全螢幕</button></div>
-<fieldset id="pats" class="setup"><legend>呼吸方式</legend></fieldset>
-<div id="own" class="setup" hidden></div>
-<fieldset id="mins" class="setup"><legend>時間</legend></fieldset>
-<p class="small">頭暈或不舒服就停下來，回到平常的呼吸。</p>
-</div></section>
-<section class="band"><div class="in">
-<div id="again" class="item" hidden></div>
-<h2>你現在怎麼樣？</h2><p>選一個最接近的狀態，看看適合做什麼。</p>
-<fieldset id="need"><legend class="small">現在的狀態</legend></fieldset><div id="recs" hidden></div>
-</div></section>
-<section class="band peach"><div class="in">
-<h2>今天的小練習</h2><p class="big" id="minitext"></p>
-<div class="row"><button class="go" id="minidone">做到了</button><button id="mininext">換一個</button><span id="minimsg" role="status"></span></div>
-</div></section>
-</div>
+<ol id="trail" aria-label="進度"><li>選感覺</li><li>跟著做</li><li>看變化</li></ol>
+<div id="s-ask"><h1>現在感覺怎麼樣？</h1><p>選一個最接近的，我帶你做一個小練習。</p>
+<div id="moods"></div>
+<p class="small"><a href="#help">很痛苦、撐不住？這裡有人可以陪你</a></p>
+<p class="small" id="again" hidden></p></div>
+<div id="s-do" hidden><h1 id="gname"></h1><p id="why"></p>
+<div id="show"><p id="say"></p><span id="pnum"></span></div>
+<div class="bar"><i id="bar"></i></div><p class="small" id="ginfo"></p>
+<div class="row"><button class="go" id="go">開始</button><button id="prev">上一步</button><button id="next">下一步</button><button id="end">結束</button><button id="fullb">全螢幕</button><button class="idle" id="other">換一個練習</button></div>
+<details class="idle" id="tune"><summary>步驟與調整</summary>
+<div id="tb"><fieldset id="pats"><legend>呼吸方式</legend></fieldset><div id="own" hidden></div><fieldset id="mins"><legend>時間</legend></fieldset></div>
+<div id="tg"><ol id="steps"></ol><label class="chk" id="voicebox"><input type="checkbox" id="voice">語音朗讀</label></div>
+<div id="tt" class="row"><label>總長 <select id="tmin"></select></label><label>中途鐘聲 <select id="tint"><option value="0">不要</option><option value="1">每 1 分鐘</option><option value="2">每 2 分鐘</option><option value="5">每 5 分鐘</option></select></label></div>
+<div class="row"><button class="txt" id="glink">複製這個練習的連結</button><button class="txt openset">聲音與顯示設定</button><span class="small" id="gmsg" role="status"></span></div></details>
+<p class="small idle">不舒服就停下來，回到平常的呼吸。</p></div>
+<div id="s-after" hidden><h1 id="ah" tabindex="-1" style="outline:0">現在呢？</h1><p id="atext"></p>
+<div id="afters"><button>更平靜</button><button>差不多</button><button>更不舒服</button></div>
+<div id="reply" hidden><p id="rtext" role="status"></p><p id="rhelp"><a href="#help">看看可以找誰</a></p>
+<div class="row"><button class="go" id="again2">再試一個練習</button><a class="btn" href="#home" id="fin">先這樣就好</a></div>
+<details><summary>想寫一句話</summary><label for="dnote" class="small">只有你看得到</label><textarea id="dnote" maxlength="500"></textarea><button id="dsave">存好</button> <span id="dmsg" role="status"></span></details></div></div>
+</div></section></div>
 
-<div class="view" id="v-practice" hidden>
-<section class="band"><div class="in">
-<h2>引導練習</h2><p>分心很正常，發現了再回來，這就是練習。</p>
-<fieldset id="cats"><legend class="small">篩選</legend></fieldset>
-<div id="player"><div id="list"></div>
-<div id="stage"><h3 id="gname"></h3><p class="small" id="ginfo"></p><p id="say"></p>
-<div class="bar"><i id="gbar"></i></div>
-<div class="row"><button class="go" id="ggo">開始</button><button id="gprev">上一步</button><button id="gnext">下一步</button><button id="gend" disabled>結束</button></div>
-<div class="row"><button id="gfull">全螢幕大字</button><button class="more" id="gfav">收藏</button><button class="more" id="glink">複製連結</button><label class="chk more" id="voicebox"><input type="checkbox" id="voice">語音朗讀</label><span class="small" id="gmsg" role="status"></span></div>
-<details><summary>先看完整步驟</summary><ol id="steps"></ol></details></div></div>
-</div></section>
-<section class="band peach" id="sit"><div class="in">
-<h2>自由靜坐計時</h2><p>沒有引導，只有開始和結束的鐘聲，也可以加上中途提醒。</p>
-<div class="row"><label>總長 <select id="tmin"></select></label><label>中途鐘聲 <select id="tint"><option value="0">不要</option><option value="1">每 1 分鐘</option><option value="2">每 2 分鐘</option><option value="5">每 5 分鐘</option></select></label></div>
-<p class="big" id="tleft" style="margin:16px 0;font-variant-numeric:tabular-nums"></p>
-<div class="row"><button class="go" id="tgo">開始</button><button id="tend" disabled>結束</button></div>
-</div></section>
-</div>
+<div class="view" id="v-practice" hidden><section class="band"><div class="in">
+<h2>所有練習</h2><p>第一次來，建議從<a href="#b-slow">緩和呼吸</a>開始。不知道選哪個，就回到<a href="#home">「現在感覺怎麼樣？」</a>。</p>
+<div id="book"></div></div></section></div>
 
-<div class="view" id="v-plan" hidden>
-<section class="band peach"><div class="in">
-<h2>十四天入門，每天大約六分鐘以內</h2><p id="prog"></p>
-<div class="bar" style="background:light-dark(#fff,#0a262e);margin-bottom:18px"><i id="dbar" style="background:var(--red)"></i></div>
-<ol id="days" class="plain"></ol></div></section>
-<section class="band"><div class="in two">
-<div><h2>接在習慣後面，比較容易記得</h2><p>挑一件每天本來就會做的事，把練習接在它後面。</p>
+<div class="view" id="v-plan" hidden><section class="band peach"><div class="in">
+<h2>十四天入門</h2><p id="prog"></p>
+<div class="bar" style="background:light-dark(#fff,#0a262e);margin-bottom:22px"><i id="dbar" style="background:var(--red)"></i></div>
+<div id="today"></div><details style="margin-top:22px"><summary>看全部十四天</summary><ol id="days" class="plain"></ol></details></div></section>
+<section class="band"><div class="in"><details><summary>怕忘記？設定提醒</summary><div class="two" style="padding:12px 0 24px">
+<div><h3>接在習慣後面，比較容易記得</h3><p>挑一件每天本來就會做的事，把練習接在它後面。</p>
 <label for="cue">做完這件事之後</label><select id="cue" style="display:block;margin:6px 0 12px"><option>刷完牙</option><option>吃完早餐</option><option>到學校坐下</option><option>吃完午餐</option><option>回到家放下包包</option><option>洗完澡</option><option>躺到床上</option></select>
 <label for="cuewhat">我就做</label><select id="cuewhat" style="display:block;margin:6px 0 14px"></select><p class="big" id="cuetext"></p></div>
-<div id="icsbox"><h2>加到手機行事曆</h2><p>下載後打開檔案，行事曆就會每天提醒你。</p>
-<label for="at">每天提醒時間</label><input type="time" id="at" value="21:30" style="display:block;margin:6px 0 14px"><button id="ics">下載提醒</button></div>
-</div></section>
+<div id="icsbox"><h3>加到手機行事曆</h3><p>下載後打開檔案，行事曆就會每天提醒你。</p>
+<label for="at">每天提醒時間</label><input type="time" id="at" value="21:30" style="display:block;margin:6px 0 14px"><button id="ics">下載提醒</button></div></div></details>
+<details><summary>沒空練習？做一件生活裡的小事</summary><div style="padding:12px 0 24px"><p class="big" id="minitext"></p>
+<div class="row"><button id="minidone">做到了</button><button class="txt" id="mininext">換一個</button><span id="minimsg" role="status"></span></div></div></details></div></section>
 </div>
 
-<div class="view" id="v-log" hidden>
-<section class="band"><div class="in">
-<h2>我的紀錄</h2><div id="stats"></div><p id="best"></p>
-<div class="two"><div><h3>現在感覺如何？</h3>
-<form id="form"><fieldset id="feels"><legend class="small">先選大方向</legend></fieldset><fieldset id="fine" style="margin-top:12px" hidden><legend class="small">更準確一點（可以不選）</legend></fieldset>
-<label for="note" style="display:block;margin-top:16px">想記下什麼（可以不寫）</label><textarea id="note" maxlength="500"></textarea><button class="go">記下來</button></form>
-<p class="small" style="margin-top:16px" id="where"></p></div>
-<div><div class="row" style="justify-content:space-between"><h3 id="month"></h3><span><button class="txt" id="mprev">上個月</button><button class="txt" id="mnext">下個月</button></span></div>
-<div id="cal"></div><p class="small">顏色越深，練習越久。點日期只看那一天。</p></div></div>
-<div style="margin-top:36px"><h3 id="rowtitle">全部紀錄</h3><ul id="rows" class="plain"></ul>
-<div class="row" style="margin-top:14px"><button id="more">顯示更多</button><button id="undo" hidden>復原刪除</button><span id="msg" role="status" class="small"></span></div>
-<div class="row" style="margin-top:14px"><button id="copy">複製紀錄</button><span class="row dl"><button id="csv">下載表格</button><button id="bak">下載備份</button></span><label class="file">還原備份<input type="file" id="imp" accept=".json,application/json"></label><button id="wipe">清除全部</button></div></div>
-</div></section>
-</div>
+<div class="view" id="v-log" hidden><section class="band"><div class="in">
+<h2>我的紀錄</h2><p id="sumup"></p><p id="best"></p>
+<div class="two" style="margin-top:26px"><div><div class="row" style="justify-content:space-between"><h3 id="month" style="margin:0"></h3><span><button class="txt" id="mprev">上個月</button><button class="txt" id="mnext">下個月</button></span></div>
+<div id="cal"></div><p class="small">顏色越深，練習越久。點日期只看那一天。</p></div>
+<div><h3 id="rowtitle" style="margin-top:8px">全部紀錄</h3><ul id="rows" class="plain"></ul>
+<div class="row" style="margin-top:14px"><button id="more">顯示更多</button><button id="undo" hidden>復原刪除</button><span id="msg" role="status" class="small"></span></div></div></div>
+<div style="margin-top:36px"><details><summary>寫下現在的心情</summary><form id="form"><fieldset id="feels"><legend class="small">先選大方向</legend></fieldset><fieldset id="fine" style="margin-top:12px" hidden><legend class="small">更準確一點（可以不選）</legend></fieldset>
+<label for="note" style="display:block;margin-top:16px">想記下什麼（可以不寫）</label><textarea id="note" maxlength="500"></textarea><button class="go">記下來</button></form></details>
+<details><summary>匯出、備份與清除</summary><div class="row" style="padding:8px 0 16px"><button id="copy">複製紀錄</button><span class="row dl"><button id="csv">下載表格</button><button id="bak">下載備份</button></span><label class="file">還原備份<input type="file" id="imp" accept=".json,application/json"></label><button id="wipe">清除全部</button></div></details></div>
+<p class="small" style="margin-top:16px" id="where"></p></div></section></div>
 
 <div class="view" id="v-learn" hidden>
 <section class="band"><div class="in"><h2>正念是什麼？</h2>
@@ -156,7 +136,8 @@
 </div>
 
 <div class="view" id="v-teach" hidden>
-<section class="band"><div class="in"><h2>在課堂或團體帶領</h2>
+<section class="band"><div class="in"><h2>給老師和輔導人員</h2><p>選一個流程，按「大字投影」就能直接帶。第一次帶，請先看下面的提醒。</p><div id="class"></div></div></section>
+<section class="band peach"><div class="in"><h2>帶領前先看這裡</h2>
 <p>先把期待放對：英國 MYRIAD 試驗在 84 所學校、8,376 名青少年中比較，全班一起上正念課，一年後在憂鬱風險、社會情緒和幸福感上，沒有比原本的課程更好。適合當作學生可以自由選用的工具，不適合當成全班的心理健康處方。</p>
 <div class="two" style="margin-top:26px">
 <div><h3>帶領前</h3><ul><li>說明要做什麼、做多久，參加與否都可以。</li><li>給不參加的人一個安靜的選項，例如畫畫或看書。</li><li>自己先完整做過一次。</li><li>先和輔導老師確認，有沒有需要特別留意的學生。</li></ul>
@@ -164,7 +145,7 @@
 <div><h3>需要留意的反應</h3><ul><li>握拳、冒汗、不停張望。</li><li>表情變得木然，或整個人縮起來。</li><li>有人這樣時，不要當眾點名。請全班張開眼睛、看看四周，結束後私下關心。</li></ul>
 <h3>帶領後</h3><ul><li>分享採自願，不評分、不檢查有沒有做。</li><li>不舒服的經驗也可以說，不用只講好的。</li><li>有學生提到受傷、受暴或想死，依校內通報流程處理，並聯絡輔導室。</li></ul></div></div>
 </div></section>
-<section class="band" style="padding-top:0"><div class="in two">
+<section class="band"><div class="in two">
 <div><h3>一對一晤談時</h3><ul><li>先問意願，例如「要不要一起試一分鐘？不想也沒關係」。</li><li>從張開眼睛、動手的練習開始，例如手指呼吸或五感著陸。</li><li>做完先問「剛才有注意到什麼嗎？」，不急著問有沒有比較好。</li><li>情緒很強烈時，先陪伴和確認安全，不要急著帶練習。</li></ul></div>
 <div><h3>學習單</h3><p>一週的自我觀察表，A4 一張。只給學生自己看，建議不要收回或評分。</p><button class="noprint" id="printsheet">列印學習單</button>
 <details style="margin-top:16px"><summary>先看內容</summary><div id="sheet" class="ws"><h2>我的一週觀察</h2><p>這張是給自己看的，不用交，也沒有標準答案。想到再寫，空著也可以。</p>
@@ -172,8 +153,7 @@
 <h3>這週對我有用的是</h3><p class="blank"></p><h3>下次難受時，我可以先</h3><p class="blank"></p><h3>我可以找的人</h3><p class="blank"></p>
 <p>需要有人聽你說：1925 安心專線、1995 生命線，都是 24 小時。有立即危險請打 119。<br>線上練習：102938374jdk.github.io/mindfulness-lake</p></div></details></div>
 </div></section>
-<section class="band peach"><div class="in"><h2>五個現成流程</h2><p>按「大字投影」會直接開始並放大文字，適合接投影機。</p><div id="class"></div>
-<div style="margin-top:28px"><h3>可以照著念的開場</h3><p>「接下來我們花一點時間安靜下來。你可以跟著做，也可以安靜坐著休息。眼睛張開或閉上都可以。中間覺得不舒服，隨時可以停，看看窗外或摸摸桌子就好。」</p>
+<section class="band" style="padding-top:0"><div class="in"><div><h3>可以照著念的開場</h3><p>「接下來我們花一點時間安靜下來。你可以跟著做，也可以安靜坐著休息。眼睛張開或閉上都可以。中間覺得不舒服，隨時可以停，看看窗外或摸摸桌子就好。」</p>
 <h3>討論題</h3><ul><li>剛才你注意到什麼？沒有特別的感覺也是答案。</li><li>什麼時候最容易分心？你怎麼發現的？</li><li>生活中哪個時刻，可能用得到這個練習？</li></ul></div>
 <button class="noprint" id="print">列印這一頁</button>
 <p class="small" style="margin-top:18px">參考：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 試驗</a>、<a href="https://www.mindful.org/8-tips-and-scripts-for-trauma-informed-mindfulness-teaching/">創傷知情的正念帶領建議</a>、<a href="https://pepper-mt.oise.utoronto.ca/data/note/811704/David%20Treleaven%20Trauma-Sensitive%20Mindfulness%20Checklist.pdf">Treleaven 創傷敏感正念檢核表</a>。流程與台詞為本站撰寫。</p>
@@ -183,7 +163,7 @@
 <div class="view" id="v-help" hidden>
 <section class="band lake"><div class="in two">
 <div><h2>難受的時候，找人陪你</h2><p>不用等到很嚴重才打。學生也可以直接找學校輔導室，或告訴一位信任的大人。</p>
-<button class="go" id="calmnow">我現在很慌，帶我做五感著陸</button></div>
+<a class="btn go" href="#g-five">我現在很慌，先帶我做一個練習</a></div>
 <ul class="tel plain">
 <li><a href="tel:119">119</a><span>有立即危險時，請馬上撥打或前往急診</span></li>
 <li><a href="tel:1925">1925</a><span>安心專線，24 小時免費</span></li>
@@ -198,12 +178,8 @@
 </div>
 </main>
 <div id="mini" hidden><span id="mtext"></span><button id="mgo">暫停</button><button id="mback">回到練習</button></div>
-<footer><div class="in">湖邊正念。自我練習與教育用途，電話為台灣地區服務。<span id="keys">鍵盤：空白鍵開始或暫停，左右鍵換步驟，F 全螢幕，Esc 離開。</span></div></footer>
-
-<dialog id="done" aria-labelledby="dtitle"><h2 id="dtitle">完成了</h2><p id="dtext"></p>
-<fieldset id="after"><legend>和練習前比起來</legend></fieldset><p id="dtip" style="margin-top:14px" hidden>謝謝你告訴自己實話。先看看四周、喝口水，下次可以縮短時間或換一種。如果還是很難受，<a href="#help" id="dhelp">這裡有人可以陪你</a>。</p>
-<label for="dnote" style="display:block;margin-top:14px">想記下什麼（可以不寫）</label><textarea id="dnote" maxlength="500"></textarea>
-<div class="row"><button class="go" id="dsave">存好</button><button id="dskip">略過</button></div></dialog>
+<footer><div class="in"><p class="row"><a href="#plan">十四天入門</a><a href="#learn">認識正念</a><a href="#teach">給老師</a><button class="txt openset">設定</button></p>
+<p>自我練習與教育用途，不能取代醫療。電話為台灣地區服務。</p></div></footer>
 <dialog id="setbox" aria-labelledby="stitle"><h2 id="stitle">設定</h2><div id="sets"></div>
 <div class="row" style="margin-top:18px"><button class="go" id="setok">完成</button></div></dialog>
 <dialog id="ask" aria-labelledby="atitle"><h2 id="atitle">清除全部紀錄？</h2><p>這台裝置上的練習紀錄、心情和計畫進度都會刪除，無法復原。需要的話，請先下載備份。</p><div class="row"><button class="go" id="askyes">清除</button><button id="askno">取消</button></div></dialog>
