@@ -76,7 +76,7 @@ function stop(done){
  if(done&&plan&&plan.key===id&&!ticks.includes(plan.i)){ticks=[...ticks,plan.i];store.set('days',ticks);days();plan=null}
  last=add({name,sec:Math.round(el)});
  if(done&&q){text('ginfo','做完了，已經記下來。晚安。');return}
- text('atext',`你做了${name}，${len(last.sec)}，已經記下來。和剛才比起來：`);$('reply').hidden=true;$('dnote').value='';text('dmsg','');$('afters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));setStage('after');if(view==='home'){scrollTo(0,0);$('ah').focus({preventScroll:true})}
+ text('atext',`${name}，${len(last.sec)}`);$('reply').hidden=true;$('dnote').value='';text('dmsg','');$('afters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));setStage('after');if(view==='home'){scrollTo(0,0);$('ah').focus({preventScroll:true})}
 }
 function toggle(){
  if(run){run.on=!run.on;if(!run.on)hush()}
@@ -122,18 +122,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 
 /* 第一步：選感覺 */
 $('moods').innerHTML=MOODS.map((m,i)=>`<button data-m="${i}">${m[0]}</button>`).join('');
-$('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=+b.dataset.m;nav(MOODS[mood][2][0])};
+$('moods').onclick=e=>{const b=e.target.closest('button');if(!b)return;mood=+b.dataset.m;nav(MOODS[mood][1][0])};
 function again(){const k=store.get('last',''),x=/^[bgt]-/.test(k)&&find(k);$('again').hidden=!x;if(x)$('again').innerHTML=`<a href="#${k}">再做一次上次的「${x.name}」</a>`}
 /* 第二步：一個練習 */
 function setKey(k){
  if(k!==key&&run)stop();
- if(mood!==null&&!MOODS[mood][2].includes(k))mood=null;
+ if(mood!==null&&!MOODS[mood][1].includes(k))mood=null;
  if(plan&&plan.key!==k)plan=null;
  key=k;const x=find(k);if(k[0]==='b'){pat=x;store.set('pat',x.id);$('pat-'+x.id).checked=true;$('own').hidden=x.id!=='own'}
  if(k[0]==='g'){guide=x;$('steps').innerHTML=steps().map(s=>`<li>${s[0]}（${s[1]} 秒）</li>`).join('')}
- text('gname',x.name);text('why',mood===null?'':MOODS[mood][1]);$('why').hidden=mood===null;text('gmsg','');
+ text('gname',x.name);text('gmsg','');
  $('tb').hidden=k[0]!=='b';$('tg').hidden=k[0]!=='g';$('tt').hidden=k[0]!=='t'}
-const other=()=>{if(mood===null)return nav('practice');const l=MOODS[mood][2];nav(l[(l.indexOf(key)+1)%l.length])};
+const other=()=>{if(mood===null)return nav('practice');const l=MOODS[mood][1];nav(l[(l.indexOf(key)+1)%l.length])};
 $('other').onclick=other;
 const picks=(id,name,arr,cur,fn)=>{const b=$(id);b.querySelectorAll('.pick').forEach(x=>x.remove());b.insertAdjacentHTML('beforeend',arr.map(([v,l])=>`<label class="pick"><input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v===cur?'checked':''}><span>${l}</span></label>`).join(''));b.onchange=e=>fn(e.target.value)};
 picks('pats','pat',PATS.map(p=>[p.id,p.name]),pat.id,v=>nav('b-'+v));
@@ -145,38 +145,34 @@ $('tmin').onchange=$('tint').onchange=()=>{sit=[+$('tmin').value,+$('tint').valu
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);text(m,'已複製')}catch{text(m,'無法複製')}};
 $('glink').onclick=()=>copy((framed?'https://102938374jdk.github.io/mindfulness-lake/':location.href.split('#')[0])+'#'+key,'gmsg');
 /* 第三步：看變化 */
-const REPLY={更平靜:'很好。把現在這個感覺，帶到下一件事。',差不多:'這樣也很正常，不是每次都會有感覺。可以再試一個，或先去休息。',更不舒服:'謝謝你注意到了。先看看四周、喝口水，不用再勉強做練習。如果一直很難受，找個人說說。'};
+const REPLY={更平靜:'很好，帶著它去做下一件事。',差不多:'這樣也很正常。',更不舒服:'先停下來，喝口水，看看四周。'};
 $('afters').onclick=e=>{const v=e.target.closest('button')?.textContent;if(!v||!last)return;last.after=v;keep();$('afters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===v));$('reply').hidden=false;text('rtext',REPLY[v]);$('rhelp').hidden=v!=='更不舒服';$('again2').hidden=v==='更不舒服';if(innerWidth<=900)$('reply').scrollIntoView({block:'nearest'})};
 $('again2').onclick=()=>{setStage('ask');other()};
 $('dsave').onclick=()=>{const n=$('dnote').value.trim();if(!n||!last)return;last.note=n;keep();text('dmsg','存好了')};
 
 /* 所有練習 */
 const secOf=k=>k[0]==='g'?sum(steps(find(k))):k[0]==='b'?mins*60:sit[0]*60;
-function book(){$('book').innerHTML=BOOK.map(([t,l])=>`<section><h3>${t}</h3>${l.map(k=>{const x=find(k);return`<a href="#${k}"><b>${x.name}</b><span>${mint(secOf(k)).slice(3)}</span><span class="small">${x.info||x.desc}</span></a>`}).join('')}</section>`).join('')}
-const now=new Date();let mi=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5)%MINI.length;
-const mini=()=>{text('minitext',MINI[mi]);text('minimsg','');$('minidone').disabled=false};
-$('mininext').onclick=()=>{mi=(mi+1)%MINI.length;mini()};
-$('minidone').onclick=()=>{add({name:'小練習：'+MINI[mi]});text('minimsg','記下來了');$('minidone').disabled=true};
+function book(){$('book').innerHTML=BOOK.map(([t,l])=>`<section><h3>${t}</h3>${l.map(k=>{const x=find(k);return`<a href="#${k}"><b>${x.name}</b><span>${mint(secOf(k)).slice(3)}</span></a>`}).join('')}</section>`).join('')}
+const now=new Date();
 
 /* 計畫 */
 let ticks=store.get('days',[]);
-const dayBtn=(i,c='')=>`<button class="${c}" data-day="${i}" aria-label="開始第 ${i+1} 天的練習">${c?'開始今天的練習':'開始'}</button>`;
-function days(){$('days').innerHTML=DAYS.map(([k,why],i)=>`<li><label class="chk"><input type="checkbox" id="day-${i}" ${ticks.includes(i)?'checked':''}>第 ${i+1} 天</label><p><b>${find(k).name}</b>，${why}</p>${dayBtn(i)}</li>`).join('');prog()}
-function prog(){const n=ticks.length,i=DAYS.findIndex((_,i)=>!ticks.includes(i));text('prog',n?`已完成 ${n} 天，還有 ${DAYS.length-n} 天。漏掉沒關係，接著做就好。`:'一天一個小練習，漏掉沒關係，接著做就好。');$('dbar').style.width=100*n/DAYS.length+'%';
- $('today').innerHTML=i<0?'<p class="big">十四天都完成了。留下最喜歡的一兩個，繼續做就好。</p>':`<p class="big">第 ${i+1} 天：${find(DAYS[i][0]).name}</p><p>${DAYS[i][1]}。${mint(secOf(DAYS[i][0]))}。</p>${dayBtn(i,'go')}`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const i=+b.dataset.day,k=DAYS[i][0];mood=null;plan={i,key:k};nav(k)});
-$('days').onchange=e=>{const i=+e.target.id.slice(4);ticks=e.target.checked?[...ticks,i]:ticks.filter(x=>x!==i);store.set('days',ticks);prog()};
-const ALL=[...PATS.filter(p=>p.id!=='own').map(p=>'b-'+p.id),...GUIDES.map(g=>'g-'+g.id)];
-$('cuewhat').innerHTML=ALL.map(k=>`<option value="${k}">${find(k).name}</option>`).join('');
-const cue=store.get('cue',['刷完牙','g-space']);$('cue').value=cue[0];$('cuewhat').value=cue[1];
-const cueText=()=>text('cuetext',`${$('cue').value}之後，我就做${find($('cuewhat').value).name}。`);
-$('cue').onchange=$('cuewhat').onchange=()=>{store.set('cue',[$('cue').value,$('cuewhat').value]);cueText()};
+let pickDay=null;
+function days(){
+ const next=DAYS.findIndex((_,i)=>!ticks.includes(i)),i=pickDay??(next<0?DAYS.length-1:next),x=find(DAYS[i]),ok=ticks.includes(i);
+ $('days').innerHTML=DAYS.map((k,n)=>`<button data-n="${n}" class="${ticks.includes(n)?'did':''}" aria-pressed="${n===i}" aria-label="第 ${n+1} 天，${find(k).name}${ticks.includes(n)?'，已完成':''}">${n+1}</button>`).join('');
+ $('today').innerHTML=`<h3>${x.name}</h3><p>${mint(secOf(DAYS[i]))}</p><div class="row"><button class="go" id="dgo">開始</button><button class="txt" id="dtick">${ok?'取消完成':'標成已完成'}</button></div>`;
+ text('prog',next<0?'全部完成了':`完成 ${ticks.length} / ${DAYS.length}`)}
+$('days').onclick=e=>{const n=e.target.dataset.n;if(n===undefined)return;pickDay=+n;days();document.querySelector(`#days [data-n="${n}"]`).focus()};
+$('today').onclick=e=>{const next=DAYS.findIndex((_,i)=>!ticks.includes(i)),i=pickDay??(next<0?DAYS.length-1:next);
+ if(e.target.id==='dgo'){mood=null;plan={i,key:DAYS[i]};pickDay=null;nav(DAYS[i])}
+ if(e.target.id==='dtick'){ticks=ticks.includes(i)?ticks.filter(x=>x!==i):[...ticks,i];store.set('days',ticks);pickDay=i;days()}};
 function save(name,type,body){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
 $('ics').onclick=()=>{const d=ymd(new Date()).replace(/-/g,''),t=($('at').value||'21:30').replace(':','')+'00';
  save('正念提醒.ics','text/calendar',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//mindfulness-lake//TW','BEGIN:VEVENT',`UID:${Date.now()}@mindfulness-lake`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART:${d}T${t}`,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:正念練習','DESCRIPTION:https://102938374jdk.github.io/mindfulness-lake/','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:正念練習','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n'))};
 // 內嵌預覽不能下載或列印，就不顯示按鈕
-if(framed){$('icsbox').hidden=true;document.querySelector('.dl').hidden=true;$('print').hidden=true;$('printsheet').hidden=true}
+if(framed){$('icsbox').hidden=true;document.querySelector('.dl').hidden=true;$('printsheet').hidden=true}
 
 /* 紀錄 */
 let favs=store.get('favs',[]),recs=store.get('recs',[]),gone=null,cur=new Date(now.getFullYear(),now.getMonth(),1),day=null,limit=6;
@@ -198,7 +194,7 @@ function log(){
  const a=day?recs.filter(r=>dayKey(r.t)===day):recs;text('rowtitle',day?day.replace(/-/g,'/')+' 的紀錄':'全部紀錄');
  $('rows').innerHTML=a.slice(0,limit).map(r=>`<li class="item"><div><span class="small">${when(r.t)}</span><br>${esc(line(r))}</div><button class="txt" data-id="${esc(r.id)}">刪除</button></li>`).join('')||`<li class="item">${day?'這一天沒有紀錄。':'還沒有紀錄。'}</li>`;
  $('more').hidden=a.length<=limit;$('copy').disabled=$('csv').disabled=$('bak').disabled=$('wipe').disabled=!recs.length;
- text('where',shared?'共用電腦模式：關掉這個分頁，紀錄就會消失。':'紀錄只存在這台裝置的瀏覽器裡，不會上傳。用學校或別人的電腦時，請到「設定」打開共用電腦模式。');
+ text('where',shared?'共用電腦模式：關掉分頁就清除。':'紀錄只存在這台裝置的瀏覽器裡，不會上傳。用學校或別人的電腦時，請到「設定」打開共用電腦模式。');
 }
 addEventListener('claude:export',e=>e.detail.setRows('#rows',recs.map(r=>({時間:when(r.t),內容:line(r)}))));
 $('mprev').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);log()};$('mnext').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);log()};
@@ -225,9 +221,8 @@ $('note').value=store.get('draft','');$('note').oninput=()=>store.set('draft',$(
 $('form').onsubmit=e=>{e.preventDefault();const q=n=>document.querySelector(`[name=${n}]:checked`)?.value,feel=q('fine')||q('feel')||'',note=$('note').value.trim();if(!feel&&!note){text('msg','先選一個感受，或寫一句話');return}add({feel,note});e.target.reset();$('fine').hidden=true;$('fine').querySelectorAll('.pick').forEach(x=>x.remove());store.set('draft','');$('undo').hidden=true;text('msg','已記下')};
 
 /* 給老師 */
-$('class').innerHTML=[['g-stop','上課前收心，或下課太吵的時候'],['g-listen','適合第一次帶，不需要注意呼吸或身體'],['g-hand','適合靜不下來、不想閉眼的班級'],['g-stretch','久坐之後，或午休起來'],['g-exam','段考、報告前，在座位上做']].map(([k,w])=>`<div class="item"><p><b>${find(k).name}</b>（${clock(secOf(k))}）<br>${w}</p><button class="noprint" data-show="${k}">大字投影</button></div>`).join('');
-$('class').onclick=e=>{const k=e.target.dataset.show;if(!k)return;mood=null;nav(k);route();toggle();full(true)};
-$('print').onclick=()=>print();
+$('class').innerHTML=[['g-stop','收心'],['g-hand','靜不下來'],['g-stretch','久坐後'],['g-listen','第一次帶'],['g-exam','考試前']].map(([k,w])=>`<button data-show="${k}"><b>${w}</b><span>${find(k).name}，${mint(secOf(k)).slice(3)}</span></button>`).join('');
+$('class').onclick=e=>{const k=e.target.closest('button')?.dataset.show;if(!k)return;mood=null;nav(k);route();toggle();full(true)};
 $('sheetrows').innerHTML='<tr><td></td><td></td><td>更平靜<br>差不多<br>更不舒服</td><td></td></tr>'.repeat(7);
 $('printsheet').onclick=()=>{const p=document.createElement('div');p.id='paper';p.className='ws';p.innerHTML=$('sheet').innerHTML;document.body.append(p);document.body.classList.add('sheet');addEventListener('afterprint',()=>{p.remove();document.body.classList.remove('sheet')},{once:true});print()};
 /* 設定 */
@@ -250,7 +245,7 @@ $('sets').oninput=e=>{const k=e.target.id.slice(4);
 $('skip').onclick=e=>{e.preventDefault();$('main').focus()};
 document.querySelectorAll('.openset').forEach(b=>b.onclick=()=>$('setbox').showModal());$('setok').onclick=()=>$('setbox').close();
 
-apply();setKey('b-'+pat.id);book();days();cueText();mini();again();route();
+apply();setKey('b-'+pat.id);book();days();again();route();
 setInterval(()=>{if(!run)apply()},6e5);
 if('serviceWorker'in navigator&&location.protocol==='https:'&&!framed)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

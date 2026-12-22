@@ -69,7 +69,12 @@ summary{min-height:44px;padding:9px 0;font-weight:700;cursor:pointer}
 .full{position:fixed!important;inset:0!important;z-index:20;min-height:0!important;overflow:auto;border-radius:0!important}
 .full.guide{grid-template-columns:minmax(0,1fr)}.full.guide #scene,.full #trail{display:none}.full.guide .panel{padding:6vw}.full.guide .running #say{font-size:clamp(1.7rem,4.4vw,3.6rem);min-height:5em}
 /* 計畫、紀錄 */
-#days li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:10px 0;border-bottom:1px solid light-dark(#dfae91,#2b525c)}#days p{margin:0}
+.narrow{max-width:760px;margin-inline:auto}#v-teach .narrow{margin-inline:0;margin-top:26px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:18px 0 26px}#days button{padding:0;aspect-ratio:1;max-height:64px;width:100%;border-radius:12px;font-weight:700}
+#days .did{background:var(--lake);border-color:var(--lake);color:#fff}:root[data-theme=dark] #days .did{background:#ffdcc5;color:#12323a}#days [aria-pressed=true]{outline:3px solid var(--mark);outline-offset:3px}
+#today{margin-bottom:30px}#today h3{font-size:clamp(1.7rem,3vw,2.3rem)}
+#class{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}#class button{border-radius:10px;padding:16px;text-align:left;background:var(--lake);border-color:var(--lake);color:#fff}#class b{display:block;font:700 1.5rem/1.4 var(--kai)}#class span{font-size:.9rem}
+#rules{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:22px 0 0;font-weight:700}#rules li{border-left:0;padding:0}
 .facts b{display:block;font:700 clamp(1.9rem,4vw,3.2rem)/1.2 var(--kai);color:var(--mark)}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin:10px 0}
 #cal button{padding:0;min-height:44px;border:1.5px solid transparent;border-radius:6px;font-variant-numeric:tabular-nums}
@@ -88,10 +93,10 @@ input[type=range]{accent-color:var(--red);min-height:44px;width:150px}
 @media(max-width:900px){#breathe,.two,.facts,#book{grid-template-columns:minmax(0,1fr)}#breathe{grid-template-rows:minmax(clamp(84px,17vh,160px),1fr) auto;min-height:calc(100vh - 110px);min-height:calc(100dvh - 110px)}#breathe>svg{height:0;min-height:100%}.panel{padding-inline:max(5vw,16px);justify-content:flex-start;gap:16px}.panel>div{gap:12px}.facts{gap:14px}
 nav{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--lake);padding-bottom:env(safe-area-inset-bottom,0);border-top:1px solid #4d7a84}nav a{flex:1;text-align:center;padding:4px 0;font-size:15px;border-bottom:0;border-top:3px solid transparent}
 body{padding-bottom:58px}#mini{bottom:56px}}
-@media(max-width:520px){#days li{grid-template-columns:minmax(0,1fr) auto}#days li p{grid-column:1/-1;grid-row:2}#moods button{min-height:56px;font-size:1rem;padding:8px 12px}}
+@media(max-width:520px){#days{gap:7px}#class{grid-template-columns:repeat(2,minmax(0,1fr))}#moods button{min-height:56px;font-size:1rem;padding:8px 12px}}
 @media print{header,nav,footer,#mini,.noprint{display:none!important}body{background:#fff;color:#000}.band{padding:0 0 18px}details::details-content{content-visibility:visible;height:auto}}
 /* 學習單 */
 .ws table{width:100%;border-collapse:collapse;table-layout:fixed}.ws th,.ws td{border:1px solid currentColor;padding:6px;font-size:.85rem;line-height:1.5;text-align:left;vertical-align:top}.ws th:first-child{width:17%}.ws .blank{border-bottom:1px solid currentColor;height:1.8em;max-width:none}.ws h2{font-size:1.5rem}.ws h3{font-size:1.1rem;margin:14px 0 0}
 #paper{display:none}
 @media print{body.sheet>*:not(#paper){display:none!important}body.sheet #paper{display:block;font-size:12pt;color:#000}#paper td,#paper th{font-size:9.5pt;line-height:1.35}#paper td{height:15mm}#paper p{margin:0 0 6px;max-width:none}#paper .blank{height:9mm}@page{size:A4;margin:15mm}}
-@media(max-width:900px) and (max-height:700px){.panel{padding-block:14px;gap:12px}.panel>div{gap:9px}#moods{gap:8px}#moods button{min-height:48px;padding:6px 12px}h1{font-size:1.7rem}}
+@media(max-width:900px) and (max-height:700px){.panel{padding-block:14px;gap:12px}.panel>div{gap:9px}#moods{gap:7px}#moods button{min-height:46px;padding:6px 12px}h1{font-size:1.6rem}}

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>湖邊正念練習</title>
-<meta name="claude:search" content="繁體中文的正念練習網站。首頁只問現在感覺怎麼樣，選了就帶你做一個小練習，做完再看看變化。有呼吸、身體掃描、睡前放鬆等練習，並用月曆記錄。另有十四天計畫、課堂帶領指引與求助專線。畫面是湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
+<meta name="claude:search" content="繁體中文的正念練習網站。首頁只問你現在怎麼樣，平常想休息、想專心，或緊張、睡不著都能選，選了就帶你做一個小練習。有呼吸、身體掃描、睡前放鬆等練習，並用月曆記錄。另有十四天計畫、課堂帶領指引與求助專線。畫面是湖景，配深湖綠與朱紅。也可稱為冥想計時器、呼吸練習、靜心網站。">
 <meta name="description" content="免費的繁體中文正念練習：呼吸、身體掃描、睡前放鬆、考前安定，不用註冊，紀錄只留在你的裝置。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="湖邊正念練習"><meta property="og:type" content="website">
-<meta property="og:description" content="現在感覺怎麼樣？選一個，跟著做幾分鐘。不用註冊。">
+<meta property="og:description" content="你現在怎麼樣？選一個，跟著做幾分鐘。不用註冊。">
 <meta property="og:url" content="https://102938374jdk.github.io/mindfulness-lake/">
 <meta property="og:image" content="https://102938374jdk.github.io/mindfulness-lake/cover.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f4350">
@@ -47,12 +47,12 @@
 <g fill="#07232b"><rect x="315" y="520" width="13" height="44" rx="6"/><rect x="367" y="552" width="12" height="38" rx="6"/></g>
 </svg>
 <div class="panel">
-<ol id="trail" aria-label="進度"><li>選感覺</li><li>跟著做</li><li>看變化</li></ol>
-<div id="s-ask"><h1>現在感覺怎麼樣？</h1><p>選一個最接近的，我帶你做一個小練習。</p>
+<ol id="trail" aria-label="進度"><li>選一個</li><li>跟著做</li><li>看變化</li></ol>
+<div id="s-ask"><h1>你現在怎麼樣？</h1>
 <div id="moods"></div>
-<p class="small"><a href="#help">很痛苦、撐不住？這裡有人可以陪你</a></p>
+<p class="small"><a href="#help">撐不住了，想找人說</a></p>
 <p class="small" id="again" hidden></p></div>
-<div id="s-do" hidden><h1 id="gname"></h1><p id="why"></p>
+<div id="s-do" hidden><h1 id="gname"></h1>
 <div id="show"><p id="say"></p><span id="pnum"></span></div>
 <div class="bar"><i id="bar"></i></div><p class="small" id="ginfo"></p>
 <div class="row"><button class="go" id="go">開始</button><button id="prev">上一步</button><button id="next">下一步</button><button id="end">結束</button><button id="fullb">全螢幕</button><button class="idle" id="other">換一個練習</button></div>
@@ -61,7 +61,7 @@
 <div id="tg"><ol id="steps"></ol><label class="chk" id="voicebox"><input type="checkbox" id="voice">語音朗讀</label></div>
 <div id="tt" class="row"><label>總長 <select id="tmin"></select></label><label>中途鐘聲 <select id="tint"><option value="0">不要</option><option value="1">每 1 分鐘</option><option value="2">每 2 分鐘</option><option value="5">每 5 分鐘</option></select></label></div>
 <div class="row"><button class="txt" id="glink">複製這個練習的連結</button><button class="txt openset">聲音與顯示設定</button><span class="small" id="gmsg" role="status"></span></div></details>
-<p class="small idle">不舒服就停下來，回到平常的呼吸。</p></div>
+<p class="small idle">不舒服就停。</p></div>
 <div id="s-after" hidden><h1 id="ah" tabindex="-1" style="outline:0">現在呢？</h1><p id="atext"></p>
 <div id="afters"><button>更平靜</button><button>差不多</button><button>更不舒服</button></div>
 <div id="reply" hidden><p id="rtext" role="status"></p><p id="rhelp"><a href="#help">看看可以找誰</a></p>
@@ -70,27 +70,18 @@
 </div></section></div>
 
 <div class="view" id="v-practice" hidden><section class="band"><div class="in">
-<h2>所有練習</h2><p>第一次來，建議從<a href="#b-slow">緩和呼吸</a>開始。不知道選哪個，就回到<a href="#home">「現在感覺怎麼樣？」</a>。</p>
-<div id="book"></div></div></section></div>
+<h2>所有練習</h2><div id="book"></div></div></section></div>
 
-<div class="view" id="v-plan" hidden><section class="band peach"><div class="in">
-<h2>十四天入門</h2><p id="prog"></p>
-<div class="bar" style="background:light-dark(#fff,#0a262e);margin-bottom:22px"><i id="dbar" style="background:var(--red)"></i></div>
-<div id="today"></div><details style="margin-top:22px"><summary>看全部十四天</summary><ol id="days" class="plain"></ol></details></div></section>
-<section class="band"><div class="in"><details><summary>怕忘記？設定提醒</summary><div class="two" style="padding:12px 0 24px">
-<div><h3>接在習慣後面，比較容易記得</h3><p>挑一件每天本來就會做的事，把練習接在它後面。</p>
-<label for="cue">做完這件事之後</label><select id="cue" style="display:block;margin:6px 0 12px"><option>刷完牙</option><option>吃完早餐</option><option>到學校坐下</option><option>吃完午餐</option><option>回到家放下包包</option><option>洗完澡</option><option>躺到床上</option></select>
-<label for="cuewhat">我就做</label><select id="cuewhat" style="display:block;margin:6px 0 14px"></select><p class="big" id="cuetext"></p></div>
-<div id="icsbox"><h3>加到手機行事曆</h3><p>下載後打開檔案，行事曆就會每天提醒你。</p>
-<label for="at">每天提醒時間</label><input type="time" id="at" value="21:30" style="display:block;margin:6px 0 14px"><button id="ics">下載提醒</button></div></div></details>
-<details><summary>沒空練習？做一件生活裡的小事</summary><div style="padding:12px 0 24px"><p class="big" id="minitext"></p>
-<div class="row"><button id="minidone">做到了</button><button class="txt" id="mininext">換一個</button><span id="minimsg" role="status"></span></div></div></details></div></section>
-</div>
+<div class="view" id="v-plan" hidden><section class="band peach"><div class="in narrow">
+<h2>十四天</h2><p id="prog" role="status"></p>
+<div id="days"></div><div id="today"></div>
+<div id="icsbox"><details><summary>每天提醒我</summary><div class="row" style="padding:8px 0 16px"><input type="time" id="at" value="21:30" aria-label="提醒時間"><button id="ics">加到行事曆</button></div></details></div>
+</div></section></div>
 
 <div class="view" id="v-log" hidden><section class="band"><div class="in">
 <h2>我的紀錄</h2><p id="sumup"></p><p id="best"></p>
 <div class="two" style="margin-top:26px"><div><div class="row" style="justify-content:space-between"><h3 id="month" style="margin:0"></h3><span><button class="txt" id="mprev">上個月</button><button class="txt" id="mnext">下個月</button></span></div>
-<div id="cal"></div><p class="small">顏色越深，練習越久。點日期只看那一天。</p></div>
+<div id="cal"></div></div>
 <div><h3 id="rowtitle" style="margin-top:8px">全部紀錄</h3><ul id="rows" class="plain"></ul>
 <div class="row" style="margin-top:14px"><button id="more">顯示更多</button><button id="undo" hidden>復原刪除</button><span id="msg" role="status" class="small"></span></div></div></div>
 <div style="margin-top:36px"><details><summary>寫下現在的心情</summary><form id="form"><fieldset id="feels"><legend class="small">先選大方向</legend></fieldset><fieldset id="fine" style="margin-top:12px" hidden><legend class="small">更準確一點（可以不選）</legend></fieldset>
@@ -98,88 +89,60 @@
 <details><summary>匯出、備份與清除</summary><div class="row" style="padding:8px 0 16px"><button id="copy">複製紀錄</button><span class="row dl"><button id="csv">下載表格</button><button id="bak">下載備份</button></span><label class="file">還原備份<input type="file" id="imp" accept=".json,application/json"></label><button id="wipe">清除全部</button></div></details></div>
 <p class="small" style="margin-top:16px" id="where"></p></div></section></div>
 
-<div class="view" id="v-learn" hidden>
-<section class="band"><div class="in"><h2>正念是什麼？</h2>
-<p>有意識地留意此刻發生的事，包括念頭、情緒和身體感覺，並且先不評價。常見的正念減壓課程（MBSR）由喬．卡巴金（Jon Kabat-Zinn）發展，為期八週，去除了宗教脈絡。</p>
-<div style="margin-top:22px">
-<details><summary>要把腦袋放空嗎？</summary><p>不用。念頭會一直出現。練習的是發現自己被帶走，然後回來。</p></details>
-<details><summary>一定要閉眼、盤腿嗎？</summary><p>不用。坐在椅子上、站著或躺著都可以。閉眼不安時，就張開眼睛看著前方地面。</p></details>
-<details><summary>注意呼吸反而不舒服，怎麼辦？</summary><p>換一個對象，例如腳底、手的觸感或周圍的聲音。呼吸不是每個人都適合的焦點。可以從「聆聽聲音」或「五感著陸」開始。</p></details>
-<details><summary>做完反而更煩，怎麼辦？</summary><p>先停下來，看看四周，感覺雙腳踩著地板。下次縮短時間，或改做正念行走。如果常常這樣，請和專業人員討論。</p></details>
-<details><summary>正念就是放鬆嗎？</summary><p>不完全是。做完常會比較放鬆，但目的在於看清楚現在的狀態。有時會先發現自己很累或很煩，這也算有做到。</p></details>
-<details><summary>別人要我做，但我不想，怎麼辦？</summary><p>可以不做。安靜坐著、看窗外、畫畫都行。想試的時候再試就好。</p></details>
-<details><summary>什麼時候做比較好？</summary><p>沒有標準答案。接在每天固定會做的事後面比較容易記得，時間有變動也沒關係。</p></details>
-<details><summary>漏掉幾天要重來嗎？</summary><p>不用。這個網站不計算連續天數，想到就接著做。</p></details>
-<details><summary>哪一種呼吸最好？</summary><p>選做起來舒服的。一項 84 名大學生的研究發現，每分鐘 6 次的呼吸比方塊呼吸和 4-7-8 更能提高心率變異，但三種方式對心情都沒有明顯改變。</p></details>
-</div></div></section>
-<section class="band peach"><div class="in"><h2>有幫助，但不是萬靈丹</h2>
-<p>美國國家補充與整合健康中心（NCCIH）提醒，這個領域許多研究仍屬初步，或方法不夠嚴謹。</p>
-<div class="facts">
-<div><b>142 組</b><p>2018 年的分析納入 142 組有診斷的參與者，共 12,000 多人。正念對焦慮和憂鬱的效果優於不治療，與有實證的療法相當。</p></div>
-<div><b>18 項</b><p>2019 年的分析納入 18 項研究、1,654 人。正念改善睡眠品質的效果優於衛教，與認知行為治療或運動沒有差別。</p></div>
-<div><b>約 8%</b><p>2020 年的回顧納入 83 項研究、6,703 人，約 8% 的人有負面感受，最常見的是焦慮和憂鬱。</p></div></div>
-<h3>呼吸練習</h3><p>2023 年彙整隨機試驗的分析發現，呼吸練習組的壓力比對照組低，效果屬於小到中等。循環嘆息的依據是同年另一項試驗：約一百人每天練習 5 分鐘，持續 28 天，正向情緒比正念靜坐組增加更多，但人數少，也只追蹤四週。</p>
-<h3>慈心練習</h3><p>2008 年的研究中，每天練習慈心、持續七週的人，日常的正向情緒逐漸增加，等候組則沒有。</p>
-</div></section>
-<section class="band"><div class="in"><h2>資料來源</h2><ul class="src">
-<li><a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety">NCCIH：冥想與正念的效果與安全性</a>（2022 年 6 月更新）</li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">Balban 等人（2023）：循環嘆息與正念靜坐的比較</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/">呼吸練習與壓力的統合分析（2023）</a></li>
-<li><a href="https://pubmed.ncbi.nlm.nih.gov/39864026/">三種呼吸方式的比較（2025）</a></li>
-<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 學校正念試驗（2022）</a></li>
-<li><a href="https://ggia.berkeley.edu/practice/loving_kindness_meditation">柏克萊 Greater Good in Action：慈心練習</a></li>
-<li><a href="https://health.clevelandclinic.org/five-finger-breathing">克里夫蘭診所：手指呼吸</a></li>
-<li><a href="https://takingcharge.csh.umn.edu/how-try-mindful-moment-rain">明尼蘇達大學：RAIN 練習</a></li>
-<li><a href="https://health.tvbs.com.tw/regimen/353716">漸進式肌肉放鬆的做法（TVBS 健康網）</a></li>
-<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8734923/">把冥想接在日常習慣之後的隨機試驗（2021）</a></li>
-</ul><p class="small">引導詞為本站依常見做法改寫，並非上述單位的官方版本。</p></div></section>
-</div>
+<div class="view" id="v-learn" hidden><section class="band"><div class="in narrow">
+<h2>認識正念</h2><p class="big">留意現在，先不評價。</p>
+<details><summary>要把腦袋放空嗎？</summary><p>不用。發現分心，再回來就好。</p></details>
+<details><summary>一定要閉眼、盤腿嗎？</summary><p>不用。站著、躺著、張開眼睛都可以。</p></details>
+<details><summary>正念就是放鬆嗎？</summary><p>不完全是。有時會先發現自己很累，這也算有做到。</p></details>
+<details><summary>注意呼吸會不舒服？</summary><p>改用<a href="#g-listen">聲音</a>或<a href="#g-five">五感</a>。</p></details>
+<details><summary>越做越煩？</summary><p>先停。下次縮短時間，或改用<a href="#g-walk">走路</a>。常常這樣的話，請找專業人員談談。</p></details>
+<details><summary>別人要我做，但我不想？</summary><p>可以不做。</p></details>
+<details><summary>真的有用嗎？</summary>
+<p>對焦慮、憂鬱和睡眠有些幫助，但許多研究還不夠嚴謹。約 8% 的人會有負面感受，最常見的是焦慮和憂鬱。</p>
+<p>呼吸練習對壓力有小到中等的幫助。</p></details>
+<details><summary>資料來源</summary><ul class="src">
+<li><a href="https://www.nccih.nih.gov/health/meditation-and-mindfulness-effectiveness-and-safety">NCCIH：效果與安全性（2022）</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/">呼吸練習與壓力（2023）</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">循環嘆息（2023）</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 學校試驗（2022）</a></li>
+<li><a href="https://ggia.berkeley.edu/practice/loving_kindness_meditation">慈心練習</a></li>
+<li><a href="https://takingcharge.csh.umn.edu/how-try-mindful-moment-rain">RAIN</a></li>
+<li><a href="https://health.clevelandclinic.org/five-finger-breathing">手指呼吸</a></li>
+<li><a href="https://health.tvbs.com.tw/regimen/353716">肌肉放鬆</a></li></ul><p class="small">引導詞為本站改寫。</p></details>
+</div></section></div>
 
-<div class="view" id="v-teach" hidden>
-<section class="band"><div class="in"><h2>給老師和輔導人員</h2><p>選一個流程，按「大字投影」就能直接帶。第一次帶，請先看下面的提醒。</p><div id="class"></div></div></section>
-<section class="band peach"><div class="in"><h2>帶領前先看這裡</h2>
-<p>先把期待放對：英國 MYRIAD 試驗在 84 所學校、8,376 名青少年中比較，全班一起上正念課，一年後在憂鬱風險、社會情緒和幸福感上，沒有比原本的課程更好。適合當作學生可以自由選用的工具，不適合當成全班的心理健康處方。</p>
-<div class="two" style="margin-top:26px">
-<div><h3>帶領前</h3><ul><li>說明要做什麼、做多久，參加與否都可以。</li><li>給不參加的人一個安靜的選項，例如畫畫或看書。</li><li>自己先完整做過一次。</li><li>先和輔導老師確認，有沒有需要特別留意的學生。</li></ul>
-<h3>帶領時</h3><ul><li>眼睛張開或閉上都可以，姿勢也可以自己選。</li><li>除了呼吸，也提供腳底、手或聲音當作焦點。</li><li>用邀請的語氣，例如「如果你願意」。</li><li>時間短一點，從一分鐘開始。</li></ul></div>
-<div><h3>需要留意的反應</h3><ul><li>握拳、冒汗、不停張望。</li><li>表情變得木然，或整個人縮起來。</li><li>有人這樣時，不要當眾點名。請全班張開眼睛、看看四周，結束後私下關心。</li></ul>
-<h3>帶領後</h3><ul><li>分享採自願，不評分、不檢查有沒有做。</li><li>不舒服的經驗也可以說，不用只講好的。</li><li>有學生提到受傷、受暴或想死，依校內通報流程處理，並聯絡輔導室。</li></ul></div></div>
-</div></section>
-<section class="band"><div class="in two">
-<div><h3>一對一晤談時</h3><ul><li>先問意願，例如「要不要一起試一分鐘？不想也沒關係」。</li><li>從張開眼睛、動手的練習開始，例如手指呼吸或五感著陸。</li><li>做完先問「剛才有注意到什麼嗎？」，不急著問有沒有比較好。</li><li>情緒很強烈時，先陪伴和確認安全，不要急著帶練習。</li></ul></div>
-<div><h3>學習單</h3><p>一週的自我觀察表，A4 一張。只給學生自己看，建議不要收回或評分。</p><button class="noprint" id="printsheet">列印學習單</button>
-<details style="margin-top:16px"><summary>先看內容</summary><div id="sheet" class="ws"><h2>我的一週觀察</h2><p>這張是給自己看的，不用交，也沒有標準答案。想到再寫，空著也可以。</p>
+<div class="view" id="v-teach" hidden><section class="band"><div class="in">
+<h2>給老師</h2><p>點一個，直接投影。</p><div id="class"></div>
+<ul id="rules"><li>可以不參加</li><li>眼睛可以張開</li><li>不舒服就停</li></ul>
+<div class="narrow">
+<details><summary>開場可以這樣說</summary><p>「我們安靜一下。想做就跟著做，不想做就坐著休息。」</p></details>
+<details><summary>結束可以這樣問</summary><p>「剛才注意到什麼？沒有也可以。」</p></details>
+<details><summary>學生不舒服，怎麼辦？</summary><ul><li>握拳、冒汗、表情木然或縮起來，都要留意。</li><li>不點名。請全班張開眼睛、看看四周。</li><li>結束後私下關心。</li><li>提到受傷、受暴或想死，依校內流程通報，並聯絡輔導室。</li></ul></details>
+<details><summary>一對一晤談</summary><ul><li>先問要不要試一分鐘。</li><li>從<a href="#g-hand">手指呼吸</a>或<a href="#g-five">五感著陸</a>開始。</li><li>情緒很強時，先陪伴、確認安全。</li></ul></details>
+<details><summary>適合全班一起上嗎？</summary><p>一項 84 校的研究發現，全班上正念課，效果沒有比原本的課程好。讓學生自己選就好。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">看研究</a></p></details>
+<details><summary>學習單</summary><p>給學生自己看，不收回、不評分。</p><button class="noprint" id="printsheet">列印學習單</button><div id="sheet" class="ws"><h2>我的一週觀察</h2><p>這張是給自己看的，不用交，也沒有標準答案。想到再寫，空著也可以。</p>
 <table><thead><tr><th>日期</th><th>做了什麼</th><th>做完後</th><th>我注意到</th></tr></thead><tbody id="sheetrows"></tbody></table>
 <h3>這週對我有用的是</h3><p class="blank"></p><h3>下次難受時，我可以先</h3><p class="blank"></p><h3>我可以找的人</h3><p class="blank"></p>
-<p>需要有人聽你說：1925 安心專線、1995 生命線，都是 24 小時。有立即危險請打 119。<br>線上練習：102938374jdk.github.io/mindfulness-lake</p></div></details></div>
-</div></section>
-<section class="band" style="padding-top:0"><div class="in"><div><h3>可以照著念的開場</h3><p>「接下來我們花一點時間安靜下來。你可以跟著做，也可以安靜坐著休息。眼睛張開或閉上都可以。中間覺得不舒服，隨時可以停，看看窗外或摸摸桌子就好。」</p>
-<h3>討論題</h3><ul><li>剛才你注意到什麼？沒有特別的感覺也是答案。</li><li>什麼時候最容易分心？你怎麼發現的？</li><li>生活中哪個時刻，可能用得到這個練習？</li></ul></div>
-<button class="noprint" id="print">列印這一頁</button>
-<p class="small" style="margin-top:18px">參考：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9340028/">MYRIAD 試驗</a>、<a href="https://www.mindful.org/8-tips-and-scripts-for-trauma-informed-mindfulness-teaching/">創傷知情的正念帶領建議</a>、<a href="https://pepper-mt.oise.utoronto.ca/data/note/811704/David%20Treleaven%20Trauma-Sensitive%20Mindfulness%20Checklist.pdf">Treleaven 創傷敏感正念檢核表</a>。流程與台詞為本站撰寫。</p>
-</div></section>
-</div>
+<p>需要有人聽你說：1925 安心專線、1995 生命線，都是 24 小時。有立即危險請打 119。<br>線上練習：102938374jdk.github.io/mindfulness-lake</p></div></details>
+<details><summary>參考資料</summary><p><a href="https://www.mindful.org/8-tips-and-scripts-for-trauma-informed-mindfulness-teaching/">創傷知情的帶領建議</a>、<a href="https://pepper-mt.oise.utoronto.ca/data/note/811704/David%20Treleaven%20Trauma-Sensitive%20Mindfulness%20Checklist.pdf">Treleaven 檢核表</a>。流程和說法為本站撰寫。</p></details>
+</div></div></section></div>
 
-<div class="view" id="v-help" hidden>
-<section class="band lake"><div class="in two">
-<div><h2>難受的時候，找人陪你</h2><p>不用等到很嚴重才打。學生也可以直接找學校輔導室，或告訴一位信任的大人。</p>
-<a class="btn go" href="#g-five">我現在很慌，先帶我做一個練習</a></div>
+<div class="view" id="v-help" hidden><section class="band lake"><div class="in two">
+<div><h2>找人陪你</h2><p>不用等到很嚴重才打。</p><a class="btn go" href="#g-five">我現在很慌</a></div>
 <ul class="tel plain">
-<li><a href="tel:119">119</a><span>有立即危險時，請馬上撥打或前往急診</span></li>
-<li><a href="tel:1925">1925</a><span>安心專線，24 小時免費</span></li>
+<li><a href="tel:119">119</a><span>有立即危險</span></li>
+<li><a href="tel:1925">1925</a><span>安心專線，24 小時</span></li>
 <li><a href="tel:1995">1995</a><span>生命線，24 小時</span></li>
-<li><a href="tel:1980">1980</a><span>張老師，有固定時段，晚間最晚到 21:30，週日到 17:00</span></li>
-<li><a href="tel:113">113</a><span>保護專線，24 小時。遭受家暴、性侵害、性騷擾，或兒少受到不當對待</span></li></ul></div></section>
-<section class="band"><div class="in two">
-<div><h2>免費心理諮商</h2><p>衛福部方案提供 15 到 45 歲民眾每人 3 次免費諮商（2026 年）。合作機構可以在<a href="https://sps.mohw.gov.tw/mhs">方案網站</a>查詢，或撥 1925 詢問。各機構名額不同，預約前請先確認。</p>
-<p>媒體報導 2027 年規畫延伸到 12 歲，請以衛福部公告為準。未滿 15 歲可以先找學校輔導室。</p><p class="small">資料整理於 2026 年 12 月。</p></div>
-<div><h2>使用前請留意</h2><ul><li>這裡的練習不能取代醫療或心理治療，也請不要因此自行停藥。</li><li>有創傷經驗、恐慌、精神疾病，或正在接受治療，建議先和醫師或心理師談談。</li><li>心臟或呼吸有狀況、或正在懷孕，請避開方塊呼吸和 4-7-8 等需要憋氣的方式。</li><li>開車或操作機器時不要練習。</li></ul></div>
-</div></section>
-</div>
+<li><a href="tel:1980">1980</a><span>張老師，晚間到 21:30，週日到 17:00</span></li>
+<li><a href="tel:113">113</a><span>受暴、性侵、性騷擾，24 小時</span></li></ul></div></section>
+<section class="band"><div class="in narrow">
+<details><summary>免費心理諮商</summary><p>15 到 45 歲，每人 3 次（2026 年）。<a href="https://sps.mohw.gov.tw/mhs">查合作機構</a>，或打 1925 問。</p><p>未滿 15 歲，先找學校輔導室。</p></details>
+<details><summary>哪些人要先問醫師？</summary><ul><li>有創傷、恐慌或精神疾病，或正在治療。</li><li>心臟、呼吸有狀況或懷孕：不要做憋氣的方塊呼吸和 4-7-8。</li></ul><p>不要因為做練習就自己停藥。開車時不要做。</p></details>
+</div></section></div>
 </main>
 <div id="mini" hidden><span id="mtext"></span><button id="mgo">暫停</button><button id="mback">回到練習</button></div>
-<footer><div class="in"><p class="row"><a href="#plan">十四天入門</a><a href="#learn">認識正念</a><a href="#teach">給老師</a><button class="txt openset">設定</button></p>
-<p>自我練習與教育用途，不能取代醫療。電話為台灣地區服務。</p></div></footer>
+<footer><div class="in"><p class="row"><a href="#plan">十四天</a><a href="#learn">認識正念</a><a href="#teach">給老師</a><button class="txt openset">設定</button></p>
+<p>不能取代醫療。電話為台灣服務。</p></div></footer>
 <dialog id="setbox" aria-labelledby="stitle"><h2 id="stitle">設定</h2><div id="sets"></div>
 <div class="row" style="margin-top:18px"><button class="go" id="setok">完成</button></div></dialog>
 <dialog id="ask" aria-labelledby="atitle"><h2 id="atitle">清除全部紀錄？</h2><p>這台裝置上的練習紀錄、心情和計畫進度都會刪除，無法復原。需要的話，請先下載備份。</p><div class="row"><button class="go" id="askyes">清除</button><button id="askno">取消</button></div></dialog>
